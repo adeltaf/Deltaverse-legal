@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeltaVerse — Verified Anime RPG & Economy Discord Bot</title>
+  <meta name="description" content="DeltaVerse is a Discord-verified Anime RPG & Economy bot in EN, FR & ES: 10-floor dungeons, tactical turn-based PvP duels, economy, trading, leaderboards & tickets." />
+  <style>
+    :root { --bg: #0d0b14; --card: #161324; --border: #2c2644; --pink: #ff7eb6; --purple: #a855f7; --gold: #facc15; --green: #4ade80; --text: #f3f1fa; --muted: #a19bb8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at top right, rgba(168,85,247,.22), transparent 45%), radial-gradient(circle at top left, rgba(255,126,182,.18), transparent 40%), var(--bg); color: var(--text); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
+    .hero { text-align: center; padding: 44px 24px; background: rgba(22,19,36,.85); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
+    .badge { font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #211c36; border: 1px solid var(--border); color: var(--text); }
+    .badge.verified { border-color: rgba(88,101,242,.6); color: #a5b4fc; }
+    .badge.dev { border-color: rgba(74,222,128,.45); color: var(--green); }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 12px; background: linear-gradient(90deg, var(--pink), var(--purple), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: transform .15s ease, opacity .15s ease; }
+    .btn:hover { transform: translateY(-2px); opacity: .95; }
+    .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
+    .btn-secondary { background: #231e38; border: 1px solid var(--border); color: var(--text); }
+    .btn-gold { background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.12rem; color: var(--pink); }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .notice { margin-top: 22px; padding: 16px 20px; border-radius: 14px; background: rgba(168,85,247,.08); border: 1px solid rgba(168,85,247,.3); text-align: center; color: #dcd6f7; font-size: .95rem; }
+    code { background: #231e38; color: #f5d0fe; padding: 2px 6px; border-radius: 6px; font-size: .88rem; }
+    footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+    footer a { color: var(--pink); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badges">
+        <span class="badge verified">✓ Verified Discord App</span>
+        <span class="badge dev">🚀 Active Development</span>
+        <span class="badge">🇬🇧 EN · 🇫🇷 FR · 🇪🇸 ES</span>
+      </div>
+      <h1>DeltaVerse</h1>
+      <p class="subtitle">
+        A Discord-verified Anime RPG &amp; Economy bot featuring 10-floor PvE dungeons, tactical turn-based PvP duels, player trading, and clean server tools — built with privacy in mind.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=360777600000&integration_type=0&scope=bot+applications.commands" target="_blank">➕ Invite DeltaVerse</a>
+        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank">💬 Support Server</a>
+        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank">🌸 VIP on Ko-fi</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>⚔️ 3-Room PvE Dungeons</h2>
+        <p>Explore 10 escalating floors with <code>/rpg dungeon</code>, choose your path, heal mid-run with potions, and hunt exclusive Legendary gear.</p>
+      </div>
+      <div class="card">
+        <h2>🔥 Turn-Based PvP Duels</h2>
+        <p>Challenge other players with <code>/rpg fight</code> in tactical turn-based battles — choose attacks, magic, defense, and potions to win 10% of their gold.</p>
+      </div>
+      <div class="card">
+        <h2>🪙 Rich Player Economy</h2>
+        <p>Enjoy private <code>/economy shop</code> &amp; inventory menus that keep chat clean, daily rewards, a roulette with rare drops, casino bets, and safe player trading.</p>
+      </div>
+      <div class="card">
+        <h2>🛡️ Privacy-First &amp; Tools</h2>
+        <p>Your messages are never read (no <code>MessageContent</code> intent) and no <code>Administrator</code> permission is required. Includes Support Tickets &amp; Embed Builder.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      ✨ <strong>Actively Developed:</strong> DeltaVerse is continuously growing with regular updates, new RPG mechanics, and improvements shaped by community feedback on our Support Server.
+    </div>
+
+    <footer>
+      <a href="terms.html">Terms of Service</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="https://www.botboard.gg/bots/deltaverse" target="_blank">BotBoard.gg</a>
+      <a href="https://top.gg/bot/1099036316882186341" target="_blank">Top.gg</a>
+    </footer>
+  </div>
+</body>
+</html>
