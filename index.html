@@ -10,11 +10,11 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at top right, rgba(168,85,247,.22), transparent 45%), radial-gradient(circle at top left, rgba(255,126,182,.18), transparent 40%), var(--bg); color: var(--text); line-height: 1.6; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
-    .hero { position: relative; text-align: center; padding: 44px 24px; background: rgba(22,19,36,.85); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-    .lang { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
+    .hero { text-align: center; padding: 28px 24px 44px; background: rgba(22,19,36,.85); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+    .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-bottom: 18px; }
     .lang button { font: inherit; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #211c36; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
     .lang button.on { color: var(--text); border-color: var(--purple); }
-    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 14px 0 18px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
     .badge { font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #211c36; border: 1px solid var(--border); color: var(--text); }
     .badge.verified { border-color: rgba(88,101,242,.6); color: #a5b4fc; }
     .badge.dev { border-color: rgba(74,222,128,.45); color: var(--green); }
@@ -30,10 +30,11 @@
     p.lead { margin: 0 0 18px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .card h2, .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--pink); }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--pink); }
     .card p { margin: 0; color: var(--muted); font-size: .95rem; }
     .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
     .shot { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
     .shot img { display: block; width: 100%; height: auto; }
     .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: .9rem; }
     .shot figcaption b { color: var(--text); }
@@ -41,12 +42,17 @@
     .cmds ul { list-style: none; margin: 0; padding: 0; }
     .cmds li { padding: 7px 0; border-top: 1px solid var(--border); font-size: .92rem; color: var(--muted); }
     .cmds li:first-child { border-top: 0; }
-    .cmds li code { display: inline-block; margin-right: 6px; }
+    .cmds li code { display: inline-block; margin: 0 6px 2px 0; }
     .notice { margin-top: 22px; padding: 16px 20px; border-radius: 14px; background: rgba(168,85,247,.08); border: 1px solid rgba(168,85,247,.3); text-align: center; color: #dcd6f7; font-size: .95rem; }
     code { background: #231e38; color: #f5d0fe; padding: 2px 6px; border-radius: 6px; font-size: .88rem; }
     footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
     footer a { color: var(--pink); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
+    .lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,6,14,.92); cursor: zoom-out; overflow: auto; }
+    .lightbox.open { display: flex; }
+    .lightbox img { width: min(96vw, 1200px); max-height: 94vh; object-fit: contain; border-radius: 10px; }
+    .lightbox .x { position: fixed; top: 12px; right: 16px; font-size: 2rem; line-height: 1; color: var(--text); background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -55,122 +61,85 @@
       <div class="lang">
         <button type="button" data-l="en" class="on">EN</button>
         <button type="button" data-l="ru">RU</button>
+        <button type="button" data-l="uk">UA</button>
+        <button type="button" data-l="fr">FR</button>
+        <button type="button" data-l="es">ES</button>
       </div>
       <div class="badges">
-        <span class="badge verified" data-ru="✓ Проверен Discord">✓ Verified Discord App</span>
-        <span class="badge dev" data-ru="🚀 Активно развивается">🚀 Active Development</span>
+        <span class="badge verified" data-i18n="bv">✓ Verified Discord App</span>
+        <span class="badge dev" data-i18n="bd">🚀 Active Development</span>
         <span class="badge">🇬🇧 EN · 🇷🇺 RU · 🇺🇦 UA · 🇫🇷 FR · 🇪🇸 ES</span>
       </div>
       <h1>DeltaVerse</h1>
-      <p class="subtitle" data-ru="RPG, в которую играют прямо в чате Discord: данжи на 10 этажей, пошаговые PvP-дуэли, экономика и торговля между игроками. Плюс инструменты для сервера: антирейд, тикеты. Мы не читаем ваши сообщения.">
-        An RPG you play right in Discord chat: 10-floor dungeons, turn-based PvP duels, a player economy and trading. Plus optional server tools: anti-raid and tickets. Your messages are never read.
-      </p>
+      <p class="subtitle" data-i18n="sub">An RPG you play right in Discord chat: 10-floor dungeons, turn-based PvP duels, a player economy and trading. Plus optional server tools: anti-raid and tickets. Your messages are never read.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=360777600000&integration_type=0&scope=bot+applications.commands" target="_blank" data-ru="➕ Добавить бота">➕ Invite DeltaVerse</a>
-        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" data-ru="💬 Сервер поддержки">💬 Support Server</a>
-        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" data-ru="🌸 VIP на Ko-fi">🌸 VIP on Ko-fi</a>
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=360777600000&integration_type=0&scope=bot+applications.commands" target="_blank" data-i18n="inv">➕ Invite DeltaVerse</a>
+        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" data-i18n="sup">💬 Support Server</a>
+        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" data-i18n="vip">🌸 VIP on Ko-fi</a>
       </div>
     </section>
 
-    <h2 class="section" data-ru="Как это выглядит">How it looks</h2>
-    <p class="lead" data-ru="Всё управляется кнопками: учить команды не нужно." >Everything is button-driven, no commands to memorize.</p>
+    <h2 class="section" data-i18n="how">How it looks</h2>
+    <p class="lead" data-i18n="how_s">Only a handful of commands to remember, the rest is buttons right in the message. Tap a screenshot to enlarge it.</p>
     <section class="shots">
       <figure class="shot">
-        <img src="images/dungeon.png" alt="DeltaVerse dungeon battle with Attack, Magic, Defend and Use Potion buttons" loading="lazy" />
-        <figcaption data-ru="<b>Данжи.</b> Бой по ходам: атака, магия, защита, зелья. Победа даёт опыт, золото и дроп.">
-          <b>Dungeons.</b> Turn-based combat with attack, magic, defend and potions. Win rooms for XP, gold and drops.
-        </figcaption>
+        <button type="button"><img src="images/dungeon.png" alt="DeltaVerse dungeon battle with Attack, Magic, Defend and Use Potion buttons" loading="lazy" /></button>
+        <figcaption data-i18n="cap_d"><b>Dungeons.</b> Turn-based combat with attack, magic, defend and potions. Win rooms for XP, gold and drops.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/profile.png" alt="DeltaVerse hero profile with level, stats, gear and stat upgrade buttons" loading="lazy" />
-        <figcaption data-ru="<b>Профиль героя.</b> Уровень, характеристики STR / AGI / INT / LUK, экипировка. Прокачка в один клик.">
-          <b>Hero profile.</b> Level, STR / AGI / INT / LUK stats and gear. Upgrade stats with one click.
-        </figcaption>
+        <button type="button"><img src="images/profile.png" alt="DeltaVerse hero profile with level, stats, gear and stat upgrade buttons" loading="lazy" /></button>
+        <figcaption data-i18n="cap_p"><b>Hero profile.</b> Level, STR / AGI / INT / LUK stats and gear. Upgrade stats with one click.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="images/spin.png" alt="DeltaVerse daily spin awarding a Legendary amulet" loading="lazy" />
-        <figcaption data-ru="<b>Ежедневная рулетка.</b> Золото, редкое снаряжение или легендарные предметы раз в день.">
-          <b>Daily spin.</b> Gold, rare gear or Legendary items every day.
-        </figcaption>
+        <button type="button"><img src="images/spin.png" alt="DeltaVerse daily spin awarding a Legendary amulet" loading="lazy" /></button>
+        <figcaption data-i18n="cap_s"><b>Daily spin.</b> Gold, rare gear or Legendary items every day.</figcaption>
       </figure>
     </section>
 
     <section class="grid">
-      <div class="card">
-        <h3 data-ru="⚔️ Данжи из 3 комнат">⚔️ 3-Room PvE Dungeons</h3>
-        <p data-ru="10 этажей с растущей сложностью: <code>/rpg dungeon</code>. Выбирай путь, лечись зельями по ходу забега и охоться на эксклюзивное легендарное снаряжение.">Explore 10 escalating floors with <code>/rpg dungeon</code>, choose your path, heal mid-run with potions, and hunt exclusive Legendary gear.</p>
-      </div>
-      <div class="card">
-        <h3 data-ru="🔥 Пошаговые PvP-дуэли">🔥 Turn-Based PvP Duels</h3>
-        <p data-ru="Вызывай игроков на бой: <code>/rpg fight</code>. Атака, магия, защита и зелья. Победитель забирает 10% золота соперника.">Challenge other players with <code>/rpg fight</code> in tactical turn-based battles — choose attacks, magic, defense, and potions to win 10% of their gold.</p>
-      </div>
-      <div class="card">
-        <h3 data-ru="🪙 Экономика игроков">🪙 Rich Player Economy</h3>
-        <p data-ru="Приватный магазин и инвентарь (<code>/economy shop</code>) не засоряют чат. Ежедневные награды, рулетка с редкими призами, казино и безопасный обмен между игроками.">Enjoy private <code>/economy shop</code> &amp; inventory menus that keep chat clean, daily rewards, a roulette with rare drops, casino bets, and safe player trading.</p>
-      </div>
-      <div class="card">
-        <h3 data-ru="🛡️ Приватность и инструменты">🛡️ Privacy-First &amp; Tools</h3>
-        <p data-ru="Ваши сообщения не читаются (нет интента <code>MessageContent</code>), права <code>Administrator</code> не нужны. Есть антирейд, антиспам, тикеты и конструктор эмбедов. Всё выключено, пока админ не включит.">Your messages are never read (no <code>MessageContent</code> intent) and no <code>Administrator</code> permission is required. Includes anti-raid, anti-spam, tickets and an embed builder, all off until an admin enables them.</p>
-      </div>
+      <div class="card"><h3 data-i18n="d_t">⚔️ 3-Room PvE Dungeons</h3><p data-i18n="d_p">Explore 10 escalating floors with <code>/rpg dungeon</code>, choose your path, heal mid-run with potions, and hunt exclusive Legendary gear.</p></div>
+      <div class="card"><h3 data-i18n="f_t">🔥 Turn-Based PvP Duels</h3><p data-i18n="f_p">Challenge other players with <code>/rpg fight</code> in tactical turn-based battles: choose attacks, magic, defense, and potions to win 10% of their gold.</p></div>
+      <div class="card"><h3 data-i18n="e_t">🪙 Rich Player Economy</h3><p data-i18n="e_p">Private <code>/economy shop</code> and inventory menus keep chat clean. Daily rewards, a roulette with rare drops, casino bets, and safe player trading.</p></div>
+      <div class="card"><h3 data-i18n="v_t">🛡️ Privacy-First &amp; Tools</h3><p data-i18n="v_p">Your messages are never read (no <code>MessageContent</code> intent) and no <code>Administrator</code> permission is required. Includes anti-raid, anti-spam, tickets and an embed builder, all off until an admin enables them.</p></div>
     </section>
 
-    <h2 class="section" data-ru="Команды">Commands</h2>
-    <p class="lead" data-ru="Все команды слэш-команды. Начни с /rpg profile и /rpg dungeon.">All commands are slash commands. Start with /rpg profile and /rpg dungeon.</p>
+    <h2 class="section" data-i18n="cmd">Commands</h2>
+    <p class="lead" data-i18n="cmd_s">All commands are slash commands. Start with /rpg profile and /rpg dungeon.</p>
     <section class="cmds">
-      <div class="card">
-        <h3 data-ru="⚔️ RPG">⚔️ RPG</h3>
-        <ul>
-          <li><code>/rpg profile</code><span data-ru="профиль героя, характеристики, баффы">hero stats, gear and buffs</span></li>
-          <li><code>/rpg dungeon</code><span data-ru="данж, этажи 1–10">dungeon run, floors 1–10</span></li>
-          <li><code>/rpg fight</code><span data-ru="PvP-дуэль с игроком">PvP duel with a player</span></li>
-          <li><code>/rpg equip</code><span data-ru="надеть снаряжение">equip an item</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-ru="💰 Экономика">💰 Economy</h3>
-        <ul>
-          <li><code>/economy daily</code><span data-ru="ежедневная награда">daily reward</span></li>
-          <li><code>/economy shop</code><span data-ru="магазин: зелья, оружие, броня, амулеты">shop: potions, weapons, armor, amulets</span></li>
-          <li><code>/economy spin</code><span data-ru="ежедневная рулетка">daily roulette</span></li>
-          <li><code>/economy gamble</code><span data-ru="мини-игра на золото">gold mini-game</span></li>
-          <li><code>/economy trade</code><span data-ru="обмен с игроком">trade with a player</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-ru="💍 Социальное">💍 Social</h3>
-        <ul>
-          <li><code>/marry</code> <code>/marriage</code> <code>/divorce</code><span data-ru="браки: +5% опыта и золота">marriage: +5% XP &amp; gold</span></li>
-          <li><code>/action</code><span data-ru="аниме-GIF: hug, pat, kiss и др.">anime GIFs: hug, pat, kiss and more</span></li>
-          <li><code>/image</code><span data-ru="безопасный поиск картинок">safe image search</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-ru="🏆 Информация">🏆 Info</h3>
-        <ul>
-          <li><code>/info leaderboard</code><span data-ru="топ игроков, глобальный топ, топ серверов">server, global and server rankings</span></li>
-          <li><code>/info language</code><span data-ru="язык: EN, RU, UA, FR, ES">language: EN, RU, UA, FR, ES</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-ru="🛡️ Модерация (для админов)">🛡️ Moderation (admins)</h3>
-        <ul>
-          <li><code>/mod setup</code><span data-ru="антирейд, антиспам, антиссылки">anti-raid, anti-spam, anti-link</span></li>
-          <li><code>/mod kick</code> <code>/mod ban</code> <code>/mod timeout</code> <code>/mod clear</code><span data-ru="инструменты модератора">moderator tools</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3 data-ru="🤝 Сервер">🤝 Server tools</h3>
-        <ul>
-          <li><code>/admin setup-tickets</code><span data-ru="панель тикетов с категориями">ticket panel with categories</span></li>
-          <li><code>/admin embed</code><span data-ru="конструктор эмбедов">embed builder</span></li>
-          <li><code>/partner setup</code> <code>/partner post</code> <code>/partner stats</code><span data-ru="партнёрства между серверами">server partnerships</span></li>
-        </ul>
-      </div>
+      <div class="card"><h3>⚔️ RPG</h3><ul>
+        <li><code>/rpg profile</code><span data-i18n="c_profile">hero stats, gear and buffs</span></li>
+        <li><code>/rpg dungeon</code><span data-i18n="c_dungeon">dungeon run, floors 1–10</span></li>
+        <li><code>/rpg fight</code><span data-i18n="c_fight">PvP duel with a player</span></li>
+        <li><code>/rpg equip</code><span data-i18n="c_equip">equip an item</span></li>
+      </ul></div>
+      <div class="card"><h3 data-i18n="g_eco">💰 Economy</h3><ul>
+        <li><code>/economy daily</code><span data-i18n="c_daily">daily reward</span></li>
+        <li><code>/economy shop</code><span data-i18n="c_shop">shop: potions, weapons, armor, amulets</span></li>
+        <li><code>/economy spin</code><span data-i18n="c_spin">daily roulette</span></li>
+        <li><code>/economy gamble</code><span data-i18n="c_gamble">gold mini-game</span></li>
+        <li><code>/economy trade</code><span data-i18n="c_trade">trade with a player</span></li>
+      </ul></div>
+      <div class="card"><h3 data-i18n="g_soc">💍 Social</h3><ul>
+        <li><code>/marry</code><code>/marriage</code><code>/divorce</code><span data-i18n="c_marry">marriage: +5% XP &amp; gold</span></li>
+        <li><code>/action</code><span data-i18n="c_action">anime GIFs: hug, pat, kiss and more</span></li>
+        <li><code>/image</code><span data-i18n="c_image">safe image search</span></li>
+      </ul></div>
+      <div class="card"><h3 data-i18n="g_info">🏆 Info</h3><ul>
+        <li><code>/info leaderboard</code><span data-i18n="c_lb">server, global and server rankings</span></li>
+        <li><code>/info language</code><span data-i18n="c_lang">language: EN, RU, UA, FR, ES</span></li>
+      </ul></div>
+      <div class="card"><h3 data-i18n="g_mod">🛡️ Moderation (admins)</h3><ul>
+        <li><code>/mod setup</code><span data-i18n="c_modsetup">anti-raid, anti-spam, anti-link</span></li>
+        <li><code>/mod kick</code><code>/mod ban</code><code>/mod timeout</code><code>/mod clear</code><span data-i18n="c_modtools">moderator tools</span></li>
+      </ul></div>
+      <div class="card"><h3 data-i18n="g_srv">🤝 Server tools</h3><ul>
+        <li><code>/admin setup-tickets</code><span data-i18n="c_tickets">ticket panel with categories</span></li>
+        <li><code>/admin embed</code><span data-i18n="c_embed">embed builder</span></li>
+        <li><code>/partner setup</code><code>/partner post</code><code>/partner stats</code><span data-i18n="c_partner">server partnerships</span></li>
+      </ul></div>
     </section>
 
-    <div class="notice" data-ru="✨ <strong>Активная разработка:</strong> бот регулярно обновляется, появляются новые RPG-механики. Идеи и отзывы приносите на сервер поддержки.">
-      ✨ <strong>Actively Developed:</strong> DeltaVerse is continuously growing with regular updates, new RPG mechanics, and improvements shaped by community feedback on our Support Server.
-    </div>
+    <div class="notice" data-i18n="notice">✨ <strong>Actively Developed:</strong> DeltaVerse keeps growing with regular updates, new RPG mechanics, and improvements shaped by community feedback on our Support Server.</div>
 
     <footer>
       <a href="terms.html">Terms of Service</a>
@@ -180,14 +149,111 @@
     </footer>
   </div>
 
+  <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button type="button" class="x" aria-label="Close">×</button>
+    <img id="lbimg" alt="" />
+  </div>
+
   <script>
     (function () {
+      var T = {
+        ru: {
+          bv: "✓ Проверен Discord", bd: "🚀 Активно развивается",
+          sub: "RPG, в которую играют прямо в чате Discord: данжи на 10 этажей, пошаговые PvP-дуэли, экономика и торговля между игроками. Плюс инструменты для сервера: антирейд и тикеты. Мы не читаем ваши сообщения.",
+          inv: "➕ Добавить бота", sup: "💬 Сервер поддержки", vip: "🌸 VIP на Ko-fi",
+          how: "Как это выглядит", how_s: "Команд немного, остальное делается кнопками прямо в сообщении. Нажмите на скриншот, чтобы увеличить.",
+          cap_d: "<b>Данжи.</b> Бой по ходам: атака, магия, защита, зелья. Победа даёт опыт, золото и дроп.",
+          cap_p: "<b>Профиль героя.</b> Уровень, характеристики STR / AGI / INT / LUK и экипировка. Прокачка в один клик.",
+          cap_s: "<b>Ежедневная рулетка.</b> Золото, редкое снаряжение или легендарные предметы каждый день.",
+          d_t: "⚔️ Данжи из 3 комнат", d_p: "10 этажей с растущей сложностью: <code>/rpg dungeon</code>. Выбирай путь, лечись зельями по ходу забега и охоться на эксклюзивное легендарное снаряжение.",
+          f_t: "🔥 Пошаговые PvP-дуэли", f_p: "Вызывай игроков на бой: <code>/rpg fight</code>. Атака, магия, защита и зелья. Победитель забирает 10% золота соперника.",
+          e_t: "🪙 Экономика игроков", e_p: "Приватные меню магазина (<code>/economy shop</code>) и инвентаря не засоряют чат. Ежедневные награды, рулетка с редкими призами, казино и безопасный обмен между игроками.",
+          v_t: "🛡️ Приватность и инструменты", v_p: "Ваши сообщения не читаются (нет интента <code>MessageContent</code>), права <code>Administrator</code> не нужны. Есть антирейд, антиспам, тикеты и конструктор эмбедов. Всё выключено, пока админ не включит.",
+          cmd: "Команды", cmd_s: "Все команды слэш-команды. Начните с /rpg profile и /rpg dungeon.",
+          g_eco: "💰 Экономика", g_soc: "💍 Социальное", g_info: "🏆 Информация", g_mod: "🛡️ Модерация (для админов)", g_srv: "🤝 Инструменты сервера",
+          c_profile: "профиль героя, характеристики, баффы", c_dungeon: "данж, этажи 1–10", c_fight: "PvP-дуэль с игроком", c_equip: "надеть предмет",
+          c_daily: "ежедневная награда", c_shop: "магазин: зелья, оружие, броня, амулеты", c_spin: "ежедневная рулетка", c_gamble: "мини-игра на золото", c_trade: "обмен с игроком",
+          c_marry: "браки: +5% опыта и золота", c_action: "аниме-GIF: hug, pat, kiss и другие", c_image: "безопасный поиск картинок",
+          c_lb: "топ сервера, глобальный топ и топ серверов", c_lang: "язык: EN, RU, UA, FR, ES",
+          c_modsetup: "антирейд, антиспам, антиссылки", c_modtools: "инструменты модератора",
+          c_tickets: "панель тикетов с категориями", c_embed: "конструктор эмбедов", c_partner: "партнёрства между серверами",
+          notice: "✨ <strong>Активная разработка:</strong> бот регулярно обновляется, появляются новые RPG-механики. Идеи и отзывы приносите на сервер поддержки."
+        },
+        uk: {
+          bv: "✓ Перевірено Discord", bd: "🚀 Активно розвивається",
+          sub: "RPG, у яку граєш прямо в чаті Discord: данжі на 10 поверхів, покрокові PvP-дуелі, економіка й торгівля між гравцями. Плюс інструменти для сервера: антирейд і тікети. Ми не читаємо ваші повідомлення.",
+          inv: "➕ Додати бота", sup: "💬 Сервер підтримки", vip: "🌸 VIP на Ko-fi",
+          how: "Як це виглядає", how_s: "Команд небагато, решта робиться кнопками просто в повідомленні. Натисніть на скриншот, щоб збільшити.",
+          cap_d: "<b>Данжі.</b> Бій по ходах: атака, магія, захист, зілля. Перемога дає досвід, золото та дроп.",
+          cap_p: "<b>Профіль героя.</b> Рівень, характеристики STR / AGI / INT / LUK і екіпірування. Прокачування одним кліком.",
+          cap_s: "<b>Щоденна рулетка.</b> Золото, рідкісне спорядження або легендарні предмети щодня.",
+          d_t: "⚔️ Данжі з 3 кімнат", d_p: "10 поверхів зі зростаючою складністю: <code>/rpg dungeon</code>. Обирай шлях, лікуйся зіллям під час забігу та полюй на ексклюзивне легендарне спорядження.",
+          f_t: "🔥 Покрокові PvP-дуелі", f_p: "Викликай гравців на бій: <code>/rpg fight</code>. Атака, магія, захист і зілля. Переможець забирає 10% золота суперника.",
+          e_t: "🪙 Економіка гравців", e_p: "Приватні меню магазину (<code>/economy shop</code>) та інвентарю не засмічують чат. Щоденні нагороди, рулетка з рідкісними призами, казино й безпечний обмін між гравцями.",
+          v_t: "🛡️ Приватність та інструменти", v_p: "Ваші повідомлення не читаються (немає інтенту <code>MessageContent</code>), права <code>Administrator</code> не потрібні. Є антирейд, антиспам, тікети й конструктор ембедів. Усе вимкнено, доки адмін не ввімкне.",
+          cmd: "Команди", cmd_s: "Усі команди є слеш-командами. Почніть із /rpg profile та /rpg dungeon.",
+          g_eco: "💰 Економіка", g_soc: "💍 Соціальне", g_info: "🏆 Інформація", g_mod: "🛡️ Модерація (для адмінів)", g_srv: "🤝 Інструменти сервера",
+          c_profile: "профіль героя, характеристики, бафи", c_dungeon: "данж, поверхи 1–10", c_fight: "PvP-дуель із гравцем", c_equip: "одягнути предмет",
+          c_daily: "щоденна нагорода", c_shop: "магазин: зілля, зброя, броня, амулети", c_spin: "щоденна рулетка", c_gamble: "міні-гра на золото", c_trade: "обмін із гравцем",
+          c_marry: "шлюби: +5% досвіду та золота", c_action: "аніме-GIF: hug, pat, kiss та інші", c_image: "безпечний пошук картинок",
+          c_lb: "топ сервера, глобальний топ і топ серверів", c_lang: "мова: EN, RU, UA, FR, ES",
+          c_modsetup: "антирейд, антиспам, антипосилання", c_modtools: "інструменти модератора",
+          c_tickets: "панель тікетів із категоріями", c_embed: "конструктор ембедів", c_partner: "партнерства між серверами",
+          notice: "✨ <strong>Активна розробка:</strong> бот регулярно оновлюється, з'являються нові RPG-механіки. Ідеї та відгуки несіть на сервер підтримки."
+        },
+        fr: {
+          bv: "✓ Application vérifiée par Discord", bd: "🚀 En développement actif",
+          sub: "Un RPG que l'on joue directement dans le chat Discord : donjons de 10 étages, duels PvP au tour par tour, économie et échanges entre joueurs. En option : anti-raid et tickets pour votre serveur. Vos messages ne sont jamais lus.",
+          inv: "➕ Inviter DeltaVerse", sup: "💬 Serveur de support", vip: "🌸 VIP sur Ko-fi",
+          how: "Aperçu", how_s: "Quelques commandes seulement à retenir, le reste se fait avec des boutons dans le message. Touchez une capture pour l'agrandir.",
+          cap_d: "<b>Donjons.</b> Combat au tour par tour : attaque, magie, défense et potions. Gagnez XP, or et butin.",
+          cap_p: "<b>Profil du héros.</b> Niveau, stats FOR / AGI / INT / CHA et équipement. Améliorez vos stats en un clic.",
+          cap_s: "<b>Roulette quotidienne.</b> De l'or, de l'équipement rare ou des objets légendaires chaque jour.",
+          d_t: "⚔️ Donjons de 3 salles", d_p: "Explorez 10 étages de plus en plus difficiles avec <code>/rpg dungeon</code>, choisissez votre chemin, soignez-vous avec des potions et chassez l'équipement légendaire exclusif.",
+          f_t: "🔥 Duels PvP au tour par tour", f_p: "Défiez d'autres joueurs avec <code>/rpg fight</code> : attaque, magie, défense et potions. Le vainqueur remporte 10 % de l'or de son adversaire.",
+          e_t: "🪙 Économie des joueurs", e_p: "Les menus privés <code>/economy shop</code> et inventaire gardent le chat propre. Récompenses quotidiennes, roulette aux gains rares, paris de casino et échanges sécurisés entre joueurs.",
+          v_t: "🛡️ Confidentialité et outils", v_p: "Vos messages ne sont jamais lus (pas d'intent <code>MessageContent</code>) et la permission <code>Administrator</code> n'est pas requise. Anti-raid, anti-spam, tickets et créateur d'embeds, tout est désactivé tant qu'un admin ne l'active pas.",
+          cmd: "Commandes", cmd_s: "Toutes les commandes sont des commandes slash. Commencez par /rpg profile et /rpg dungeon.",
+          g_eco: "💰 Économie", g_soc: "💍 Social", g_info: "🏆 Infos", g_mod: "🛡️ Modération (admins)", g_srv: "🤝 Outils serveur",
+          c_profile: "stats, équipement et bonus du héros", c_dungeon: "donjon, étages 1 à 10", c_fight: "duel PvP avec un joueur", c_equip: "équiper un objet",
+          c_daily: "récompense quotidienne", c_shop: "boutique : potions, armes, armures, amulettes", c_spin: "roulette quotidienne", c_gamble: "mini-jeu d'or", c_trade: "échange avec un joueur",
+          c_marry: "mariage : +5 % d'XP et d'or", c_action: "GIF anime : hug, pat, kiss et plus", c_image: "recherche d'images sécurisée",
+          c_lb: "classements serveur, global et serveurs", c_lang: "langue : EN, RU, UA, FR, ES",
+          c_modsetup: "anti-raid, anti-spam, anti-liens", c_modtools: "outils de modération",
+          c_tickets: "panneau de tickets avec catégories", c_embed: "créateur d'embeds", c_partner: "partenariats entre serveurs",
+          notice: "✨ <strong>Développement actif :</strong> DeltaVerse évolue avec des mises à jour régulières, de nouvelles mécaniques RPG et les retours de la communauté sur notre serveur de support."
+        },
+        es: {
+          bv: "✓ Aplicación verificada por Discord", bd: "🚀 En desarrollo activo",
+          sub: "Un RPG que se juega directamente en el chat de Discord: mazmorras de 10 pisos, duelos PvP por turnos, economía e intercambio entre jugadores. Opcional para tu servidor: anti-raid y tickets. Nunca leemos tus mensajes.",
+          inv: "➕ Invitar a DeltaVerse", sup: "💬 Servidor de soporte", vip: "🌸 VIP en Ko-fi",
+          how: "Así se ve", how_s: "Solo hay que recordar unos pocos comandos, el resto se hace con botones en el propio mensaje. Toca una captura para ampliarla.",
+          cap_d: "<b>Mazmorras.</b> Combate por turnos: ataque, magia, defensa y pociones. Gana XP, oro y botín.",
+          cap_p: "<b>Perfil del héroe.</b> Nivel, estadísticas STR / AGI / INT / LUK y equipo. Mejora tus stats con un clic.",
+          cap_s: "<b>Ruleta diaria.</b> Oro, equipo raro u objetos legendarios cada día.",
+          d_t: "⚔️ Mazmorras de 3 salas", d_p: "Explora 10 pisos cada vez más difíciles con <code>/rpg dungeon</code>, elige tu camino, cúrate con pociones y busca equipo legendario exclusivo.",
+          f_t: "🔥 Duelos PvP por turnos", f_p: "Reta a otros jugadores con <code>/rpg fight</code>: ataque, magia, defensa y pociones. El ganador se lleva el 10 % del oro del rival.",
+          e_t: "🪙 Economía de jugadores", e_p: "Los menús privados de <code>/economy shop</code> e inventario mantienen el chat limpio. Recompensas diarias, ruleta con premios raros, apuestas de casino e intercambio seguro entre jugadores.",
+          v_t: "🛡️ Privacidad y herramientas", v_p: "Tus mensajes nunca se leen (sin intent <code>MessageContent</code>) y no se necesita el permiso <code>Administrator</code>. Incluye anti-raid, anti-spam, tickets y creador de embeds, todo desactivado hasta que un admin lo active.",
+          cmd: "Comandos", cmd_s: "Todos los comandos son comandos slash. Empieza con /rpg profile y /rpg dungeon.",
+          g_eco: "💰 Economía", g_soc: "💍 Social", g_info: "🏆 Info", g_mod: "🛡️ Moderación (admins)", g_srv: "🤝 Herramientas del servidor",
+          c_profile: "estadísticas, equipo y bonus del héroe", c_dungeon: "mazmorra, pisos 1 a 10", c_fight: "duelo PvP con un jugador", c_equip: "equipar un objeto",
+          c_daily: "recompensa diaria", c_shop: "tienda: pociones, armas, armaduras, amuletos", c_spin: "ruleta diaria", c_gamble: "minijuego de oro", c_trade: "intercambio con un jugador",
+          c_marry: "matrimonio: +5 % de XP y oro", c_action: "GIFs anime: hug, pat, kiss y más", c_image: "búsqueda de imágenes segura",
+          c_lb: "rankings del servidor, global y de servidores", c_lang: "idioma: EN, RU, UA, FR, ES",
+          c_modsetup: "anti-raid, anti-spam, anti-enlaces", c_modtools: "herramientas de moderación",
+          c_tickets: "panel de tickets con categorías", c_embed: "creador de embeds", c_partner: "alianzas entre servidores",
+          notice: "✨ <strong>Desarrollo activo:</strong> DeltaVerse sigue creciendo con actualizaciones regulares, nuevas mecánicas RPG y mejoras basadas en los comentarios de la comunidad en nuestro servidor de soporte."
+        }
+      };
+      var els = document.querySelectorAll('[data-i18n]');
+      els.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
       var buttons = document.querySelectorAll('.lang button');
       function setLang(l) {
         document.documentElement.lang = l;
-        document.querySelectorAll('[data-ru]').forEach(function (el) {
-          if (!el.hasAttribute('data-en')) el.setAttribute('data-en', el.innerHTML);
-          el.innerHTML = l === 'ru' ? el.getAttribute('data-ru') : el.getAttribute('data-en');
+        els.forEach(function (el) {
+          var k = el.getAttribute('data-i18n');
+          el.innerHTML = (l !== 'en' && T[l] && T[l][k]) ? T[l][k] : el.getAttribute('data-en');
         });
         buttons.forEach(function (b) { b.classList.toggle('on', b.dataset.l === l); });
         try { localStorage.setItem('dv-lang', l); } catch (e) {}
@@ -196,8 +262,17 @@
       var saved = null;
       try { saved = localStorage.getItem('dv-lang'); } catch (e) {}
       var nav = (navigator.language || 'en').slice(0, 2);
-      var start = saved || (nav === 'ru' || nav === 'uk' ? 'ru' : 'en');
-      if (start === 'ru') setLang('ru');
+      var start = saved || (nav === 'ru' || nav === 'uk' || nav === 'fr' || nav === 'es' ? nav : 'en');
+      if (start !== 'en') setLang(start);
+
+      var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), last = null;
+      function openLb(img, trigger) { lbimg.src = img.src; lbimg.alt = img.alt; lb.classList.add('open'); last = trigger; lb.querySelector('.x').focus(); }
+      function closeLb() { lb.classList.remove('open'); if (last) last.focus(); }
+      document.querySelectorAll('.shot button').forEach(function (b) {
+        b.addEventListener('click', function () { openLb(b.querySelector('img'), b); });
+      });
+      lb.addEventListener('click', closeLb);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
     })();
   </script>
   <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
