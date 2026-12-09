@@ -4,7 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DeltaVerse — Anime RPG & Economy Discord Bot (EN, RU, UA, FR, ES)</title>
-  <meta name="description" content="DeltaVerse is a Discord-verified RPG bot: 10-floor dungeons, turn-based PvP duels, economy, trading, leaderboards, anti-raid and tickets. English, Русский, Українська, Français, Español." />
+  <meta name="description" content="DeltaVerse is a Discord-verified RPG bot with 37 public slash commands across 6 categories in 5 languages: 10-floor dungeons, fair-play PvP duels, economy, trading, anti-raid and tickets. Minimal OAuth permissions, no Administrator required." />
+  <link rel="canonical" href="https://adeltaf.github.io/Deltaverse-legal/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DeltaVerse" />
+  <meta property="og:url" content="https://adeltaf.github.io/Deltaverse-legal/" />
+  <meta property="og:title" content="DeltaVerse — Anime RPG &amp; Economy Discord Bot (EN, RU, UA, FR, ES)" />
+  <meta property="og:description" content="Discord-verified anime RPG bot with 37 slash commands across 6 categories: 10-floor dungeons, fair-play PvP duels, economy, trading, moderation &amp; tickets in 5 languages. No Administrator permission required." />
+  <meta property="og:image" content="https://adeltaf.github.io/Deltaverse-legal/images/dungeon.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeltaVerse — Anime RPG &amp; Economy Discord Bot (EN, RU, UA, FR, ES)" />
+  <meta name="twitter:description" content="Discord-verified anime RPG bot with 37 slash commands across 6 categories: 10-floor dungeons, fair-play PvP duels, economy, trading, moderation &amp; tickets in 5 languages. No Administrator permission required." />
+  <meta name="twitter:image" content="https://adeltaf.github.io/Deltaverse-legal/images/dungeon.png" />
   <style>
     :root { --bg: #0d0b14; --card: #161324; --border: #2c2644; --pink: #ff7eb6; --purple: #a855f7; --gold: #facc15; --green: #4ade80; --text: #f3f1fa; --muted: #a19bb8; }
     * { box-sizing: border-box; }
@@ -26,6 +37,7 @@
     .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
     .btn-secondary { background: #231e38; border: 1px solid var(--border); color: var(--text); }
     .btn-gold { background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); color: var(--gold); }
+    .btn-botboard { background: rgba(88,101,242,.18); border: 1px solid rgba(129,140,248,.55); color: #c7d2fe; }
     h2.section { margin: 48px 0 6px; font-size: 1.5rem; }
     p.lead { margin: 0 0 18px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
@@ -68,14 +80,17 @@
       <div class="badges">
         <span class="badge verified" data-i18n="bv">✓ Verified Discord App</span>
         <span class="badge dev" data-i18n="bd">🚀 Active Development</span>
+        <span class="badge" data-i18n="bc">⚡ 37 Commands · 6 Categories</span>
+        <span class="badge" data-i18n="bp">🔒 Minimal Perms (No Admin)</span>
         <span class="badge">🇬🇧 EN · 🇷🇺 RU · 🇺🇦 UA · 🇫🇷 FR · 🇪🇸 ES</span>
       </div>
       <h1>DeltaVerse</h1>
-      <p class="subtitle" data-i18n="sub">An RPG you play right in Discord chat: 10-floor dungeons, turn-based PvP duels, a player economy and trading. Plus optional server tools: anti-raid and tickets. Your messages are never read.</p>
+      <p class="subtitle" data-i18n="sub">An RPG you play right in Discord chat: 10-floor dungeons, fair-play PvP duels, a player economy and trading across 37 slash commands in 5 languages. Plus optional anti-raid and tickets with minimal permissions — messages are never logged or stored.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=360777600000&integration_type=0&scope=bot+applications.commands" target="_blank" data-i18n="inv">➕ Invite DeltaVerse</a>
-        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" data-i18n="sup">💬 Support Server</a>
-        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" data-i18n="vip">🌸 VIP on Ko-fi</a>
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=360777600000&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" data-i18n="inv">➕ Invite DeltaVerse</a>
+        <a class="btn btn-botboard" href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer" data-i18n="bb">⭐ Vote / Review on BotBoard</a>
+        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" rel="noopener noreferrer" data-i18n="sup">💬 Support Server</a>
+        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" rel="noopener noreferrer" data-i18n="vip">🌸 VIP on Ko-fi</a>
       </div>
     </section>
 
@@ -97,14 +112,14 @@
     </section>
 
     <section class="grid">
-      <div class="card"><h3 data-i18n="d_t">⚔️ 3-Room PvE Dungeons</h3><p data-i18n="d_p">Explore 10 escalating floors with <code>/rpg dungeon</code>, choose your path, heal mid-run with potions, and hunt exclusive Legendary gear.</p></div>
-      <div class="card"><h3 data-i18n="f_t">🔥 Turn-Based PvP Duels</h3><p data-i18n="f_p">Challenge other players with <code>/rpg fight</code> in tactical turn-based battles: choose attacks, magic, defense, and potions to win 10% of their gold.</p></div>
+      <div class="card"><h3 data-i18n="d_t">⚔️ 3-Room PvE Dungeons</h3><p data-i18n="d_p">Explore 10 escalating floors with <code>/rpg dungeon</code>, heal mid-run with potions, and hunt Legendary gear. Full HP is restored after every run, with daily dungeon stamina tiers (12 full runs/day free, 15 VIP) for fair progression.</p></div>
+      <div class="card"><h3 data-i18n="f_t">🔥 Turn-Based PvP Duels</h3><p data-i18n="f_p">Challenge players with <code>/rpg fight</code> in tactical turn-based duels: attack, magic, defend, and potions. Fair-play protection applies: 10% gold loot capped at 2,500g, level-gap protection (&gt;5 levels), and a daily pair cap.</p></div>
       <div class="card"><h3 data-i18n="e_t">🪙 Rich Player Economy</h3><p data-i18n="e_p">Private <code>/economy shop</code> and inventory menus keep chat clean. Daily rewards, a roulette with rare drops, casino bets, and safe player trading.</p></div>
-      <div class="card"><h3 data-i18n="v_t">🛡️ Privacy-First &amp; Tools</h3><p data-i18n="v_p">Your messages are never read (no <code>MessageContent</code> intent) and no <code>Administrator</code> permission is required. Includes anti-raid, anti-spam, tickets and an embed builder, all off until an admin enables them.</p></div>
+      <div class="card"><h3 data-i18n="v_t">🛡️ Privacy-First &amp; Tools</h3><p data-i18n="v_p">Messages are never logged or stored — content is only inspected transiently in-memory if a server admin explicitly enables Anti-Invite/Anti-Link in <code>/mod setup</code>. Uses minimal OAuth permissions (no <code>Administrator</code> required), with anti-raid, anti-spam, tickets and embed tools all off by default.</p></div>
     </section>
 
     <h2 class="section" data-i18n="cmd">Commands</h2>
-    <p class="lead" data-i18n="cmd_s">All commands are slash commands. Start with /rpg profile and /rpg dungeon.</p>
+    <p class="lead" data-i18n="cmd_s">37 public slash commands across 6 categories in 5 languages (EN, RU, UA, FR, ES). Start with /rpg profile and /rpg dungeon.</p>
     <section class="cmds">
       <div class="card"><h3>⚔️ RPG</h3><ul>
         <li><code>/rpg profile</code><span data-i18n="c_profile">hero stats, gear and buffs</span></li>
@@ -139,13 +154,13 @@
       </ul></div>
     </section>
 
-    <div class="notice" data-i18n="notice">✨ <strong>Actively Developed:</strong> DeltaVerse keeps growing with regular updates, new RPG mechanics, and improvements shaped by community feedback on our Support Server.</div>
+    <div class="notice" data-i18n="notice">✨ <strong>Actively Developed &amp; Community-Driven:</strong> Enjoying DeltaVerse? Leave a review or vote on <a href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer" style="color:var(--pink)">BotBoard.gg</a> and share feedback on our Support Server!</div>
 
     <footer>
       <a href="terms.html">Terms of Service</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="https://www.botboard.gg/bots/deltaverse" target="_blank">BotBoard.gg</a>
-      <a href="https://top.gg/bot/1099036316882186341" target="_blank">Top.gg</a>
+      <a href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer">BotBoard.gg</a>
+      <a href="https://top.gg/bot/1099036316882186341" target="_blank" rel="noopener noreferrer">Top.gg</a>
     </footer>
   </div>
 
@@ -159,17 +174,18 @@
       var T = {
         ru: {
           bv: "✓ Проверен Discord", bd: "🚀 Активно развивается",
-          sub: "RPG, в которую играют прямо в чате Discord: данжи на 10 этажей, пошаговые PvP-дуэли, экономика и торговля между игроками. Плюс инструменты для сервера: антирейд и тикеты. Мы не читаем ваши сообщения.",
-          inv: "➕ Добавить бота", sup: "💬 Сервер поддержки", vip: "🌸 VIP на Ko-fi",
+          bc: "⚡ 37 команд · 6 категорий", bp: "🔒 Минимум прав (без Admin)",
+          sub: "RPG прямо в чате Discord: данжи на 10 этажей, честные PvP-дуэли, экономика и торговля — 37 слэш-команд на 5 языках. Плюс опциональные антирейд и тикеты с минимальными правами: сообщения не логируются и не сохраняются.",
+          inv: "➕ Добавить бота", bb: "⭐ Отзыв / голос на BotBoard", sup: "💬 Сервер поддержки", vip: "🌸 VIP на Ko-fi",
           how: "Как это выглядит", how_s: "Команд немного, остальное делается кнопками прямо в сообщении. Нажмите на скриншот, чтобы увеличить.",
           cap_d: "<b>Данжи.</b> Бой по ходам: атака, магия, защита, зелья. Победа даёт опыт, золото и дроп.",
           cap_p: "<b>Профиль героя.</b> Уровень, характеристики STR / AGI / INT / LUK и экипировка. Прокачка в один клик.",
           cap_s: "<b>Ежедневная рулетка.</b> Золото, редкое снаряжение или легендарные предметы каждый день.",
-          d_t: "⚔️ Данжи из 3 комнат", d_p: "10 этажей с растущей сложностью: <code>/rpg dungeon</code>. Выбирай путь, лечись зельями по ходу забега и охоться на эксклюзивное легендарное снаряжение.",
-          f_t: "🔥 Пошаговые PvP-дуэли", f_p: "Вызывай игроков на бой: <code>/rpg fight</code>. Атака, магия, защита и зелья. Победитель забирает 10% золота соперника.",
+          d_t: "⚔️ Данжи из 3 комнат", d_p: "10 этажей с растущей сложностью (<code>/rpg dungeon</code>), зелья в бою и легендарная экипировка. После каждого забега восстанавливается полное HP, а дневная выносливость (12 полных забегов в день бесплатно, 15 с VIP) сохраняет честный баланс.",
+          f_t: "🔥 Пошаговые PvP-дуэли", f_p: "Вызывай игроков на бой (<code>/rpg fight</code>): атака, магия, защита и зелья. Действует честная защита: добыча 10% золота с потолком 2 500g, защита от разницы уровней (&gt;5 уровней) и дневной лимит на пару игроков.",
           e_t: "🪙 Экономика игроков", e_p: "Приватные меню магазина (<code>/economy shop</code>) и инвентаря не засоряют чат. Ежедневные награды, рулетка с редкими призами, казино и безопасный обмен между игроками.",
-          v_t: "🛡️ Приватность и инструменты", v_p: "Ваши сообщения не читаются (нет интента <code>MessageContent</code>), права <code>Administrator</code> не нужны. Есть антирейд, антиспам, тикеты и конструктор эмбедов. Всё выключено, пока админ не включит.",
-          cmd: "Команды", cmd_s: "Все команды слэш-команды. Начните с /rpg profile и /rpg dungeon.",
+          v_t: "🛡️ Приватность и инструменты", v_p: "Сообщения никогда не логируются и не сохраняются — контент проверяется только в памяти, если админ сам включит Анти-инвайт или Анти-ссылки в <code>/mod setup</code>. Минимальные OAuth-права (без <code>Administrator</code>); антирейд, антиспам, тикеты и эмбеды выключены по умолчанию.",
+          cmd: "Команды", cmd_s: "37 публичных слэш-команд в 6 категориях на 5 языках (EN, RU, UA, FR, ES). Начните с /rpg profile и /rpg dungeon.",
           g_eco: "💰 Экономика", g_soc: "💍 Социальное", g_info: "🏆 Информация", g_mod: "🛡️ Модерация (для админов)", g_srv: "🤝 Инструменты сервера",
           c_profile: "профиль героя, характеристики, баффы", c_dungeon: "данж, этажи 1–10", c_fight: "PvP-дуэль с игроком", c_equip: "надеть предмет",
           c_daily: "ежедневная награда", c_shop: "магазин: зелья, оружие, броня, амулеты", c_spin: "ежедневная рулетка", c_gamble: "мини-игра на золото", c_trade: "обмен с игроком",
@@ -177,21 +193,22 @@
           c_lb: "топ сервера, глобальный топ и топ серверов", c_lang: "язык: EN, RU, UA, FR, ES",
           c_modsetup: "антирейд, антиспам, антиссылки", c_modtools: "инструменты модератора",
           c_tickets: "панель тикетов с категориями", c_embed: "конструктор эмбедов", c_partner: "партнёрства между серверами",
-          notice: "✨ <strong>Активная разработка:</strong> бот регулярно обновляется, появляются новые RPG-механики. Идеи и отзывы приносите на сервер поддержки."
+          notice: "✨ <strong>Активная разработка:</strong> нравится DeltaVerse? Оставьте отзыв или голос на <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> и делитесь идеями на сервере поддержки!"
         },
         uk: {
           bv: "✓ Перевірено Discord", bd: "🚀 Активно розвивається",
-          sub: "RPG, у яку граєш прямо в чаті Discord: данжі на 10 поверхів, покрокові PvP-дуелі, економіка й торгівля між гравцями. Плюс інструменти для сервера: антирейд і тікети. Ми не читаємо ваші повідомлення.",
-          inv: "➕ Додати бота", sup: "💬 Сервер підтримки", vip: "🌸 VIP на Ko-fi",
+          bc: "⚡ 37 команд · 6 категорій", bp: "🔒 Мінімум прав (без Admin)",
+          sub: "RPG прямо в чаті Discord: данжі на 10 поверхів, чесні PvP-дуелі, економіка й торгівля — 37 слеш-команд 5 мовами. Плюс опційні антирейд і тікети з мінімальними правами: повідомлення не логуються і не зберігаються.",
+          inv: "➕ Додати бота", bb: "⭐ Відгук / голос на BotBoard", sup: "💬 Сервер підтримки", vip: "🌸 VIP на Ko-fi",
           how: "Як це виглядає", how_s: "Команд небагато, решта робиться кнопками просто в повідомленні. Натисніть на скриншот, щоб збільшити.",
           cap_d: "<b>Данжі.</b> Бій по ходах: атака, магія, захист, зілля. Перемога дає досвід, золото та дроп.",
           cap_p: "<b>Профіль героя.</b> Рівень, характеристики STR / AGI / INT / LUK і екіпірування. Прокачування одним кліком.",
           cap_s: "<b>Щоденна рулетка.</b> Золото, рідкісне спорядження або легендарні предмети щодня.",
-          d_t: "⚔️ Данжі з 3 кімнат", d_p: "10 поверхів зі зростаючою складністю: <code>/rpg dungeon</code>. Обирай шлях, лікуйся зіллям під час забігу та полюй на ексклюзивне легендарне спорядження.",
-          f_t: "🔥 Покрокові PvP-дуелі", f_p: "Викликай гравців на бій: <code>/rpg fight</code>. Атака, магія, захист і зілля. Переможець забирає 10% золота суперника.",
+          d_t: "⚔️ Данжі з 3 кімнат", d_p: "10 поверхів зі зростаючою складністю (<code>/rpg dungeon</code>), зілля під час забігу та легендарне спорядження. Після кожного забігу відновлюється повне HP, а денна витривалість (12 повних забігів на день безкоштовно, 15 з VIP) підтримує чесний баланс.",
+          f_t: "🔥 Покрокові PvP-дуелі", f_p: "Викликай гравців на бій (<code>/rpg fight</code>): атака, магія, захист і зілля. Діють правила чесної гри: здобич 10% золота з лімітом 2 500g, захист від різниці рівнів (&gt;5 рівнів) і денний ліміт на пару гравців.",
           e_t: "🪙 Економіка гравців", e_p: "Приватні меню магазину (<code>/economy shop</code>) та інвентарю не засмічують чат. Щоденні нагороди, рулетка з рідкісними призами, казино й безпечний обмін між гравцями.",
-          v_t: "🛡️ Приватність та інструменти", v_p: "Ваші повідомлення не читаються (немає інтенту <code>MessageContent</code>), права <code>Administrator</code> не потрібні. Є антирейд, антиспам, тікети й конструктор ембедів. Усе вимкнено, доки адмін не ввімкне.",
-          cmd: "Команди", cmd_s: "Усі команди є слеш-командами. Почніть із /rpg profile та /rpg dungeon.",
+          v_t: "🛡️ Приватність та інструменти", v_p: "Повідомлення ніколи не логуються і не зберігаються — контент перевіряється лише в пам'яті, якщо адмін сам увімкне Анти-інвайт або Анти-посилання в <code>/mod setup</code>. Мінімальні OAuth-права (без <code>Administrator</code>); антирейд, антиспам, тікети й ембеди вимкнені за замовчуванням.",
+          cmd: "Команди", cmd_s: "37 публічних слеш-команд у 6 категоріях 5 мовами (EN, RU, UA, FR, ES). Почніть із /rpg profile та /rpg dungeon.",
           g_eco: "💰 Економіка", g_soc: "💍 Соціальне", g_info: "🏆 Інформація", g_mod: "🛡️ Модерація (для адмінів)", g_srv: "🤝 Інструменти сервера",
           c_profile: "профіль героя, характеристики, бафи", c_dungeon: "данж, поверхи 1–10", c_fight: "PvP-дуель із гравцем", c_equip: "одягнути предмет",
           c_daily: "щоденна нагорода", c_shop: "магазин: зілля, зброя, броня, амулети", c_spin: "щоденна рулетка", c_gamble: "міні-гра на золото", c_trade: "обмін із гравцем",
@@ -199,21 +216,22 @@
           c_lb: "топ сервера, глобальний топ і топ серверів", c_lang: "мова: EN, RU, UA, FR, ES",
           c_modsetup: "антирейд, антиспам, антипосилання", c_modtools: "інструменти модератора",
           c_tickets: "панель тікетів із категоріями", c_embed: "конструктор ембедів", c_partner: "партнерства між серверами",
-          notice: "✨ <strong>Активна розробка:</strong> бот регулярно оновлюється, з'являються нові RPG-механіки. Ідеї та відгуки несіть на сервер підтримки."
+          notice: "✨ <strong>Активна розробка:</strong> подобається DeltaVerse? Залиште відгук або голос на <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> та діліться ідеями на сервері підтримки!"
         },
         fr: {
           bv: "✓ Application vérifiée par Discord", bd: "🚀 En développement actif",
-          sub: "Un RPG que l'on joue directement dans le chat Discord : donjons de 10 étages, duels PvP au tour par tour, économie et échanges entre joueurs. En option : anti-raid et tickets pour votre serveur. Vos messages ne sont jamais lus.",
-          inv: "➕ Inviter DeltaVerse", sup: "💬 Serveur de support", vip: "🌸 VIP sur Ko-fi",
+          bc: "⚡ 37 commandes · 6 catégories", bp: "🔒 Permissions minimales (sans Admin)",
+          sub: "Un RPG joué directement dans Discord : donjons de 10 étages, duels PvP équitables, économie et échanges via 37 commandes slash en 5 langues. Anti-raid et tickets en option avec permissions minimales — vos messages ne sont jamais journalisés ni stockés.",
+          inv: "➕ Inviter DeltaVerse", bb: "⭐ Avis / Vote sur BotBoard", sup: "💬 Serveur de support", vip: "🌸 VIP sur Ko-fi",
           how: "Aperçu", how_s: "Quelques commandes seulement à retenir, le reste se fait avec des boutons dans le message. Touchez une capture pour l'agrandir.",
           cap_d: "<b>Donjons.</b> Combat au tour par tour : attaque, magie, défense et potions. Gagnez XP, or et butin.",
           cap_p: "<b>Profil du héros.</b> Niveau, stats FOR / AGI / INT / CHA et équipement. Améliorez vos stats en un clic.",
           cap_s: "<b>Roulette quotidienne.</b> De l'or, de l'équipement rare ou des objets légendaires chaque jour.",
-          d_t: "⚔️ Donjons de 3 salles", d_p: "Explorez 10 étages de plus en plus difficiles avec <code>/rpg dungeon</code>, choisissez votre chemin, soignez-vous avec des potions et chassez l'équipement légendaire exclusif.",
-          f_t: "🔥 Duels PvP au tour par tour", f_p: "Défiez d'autres joueurs avec <code>/rpg fight</code> : attaque, magie, défense et potions. Le vainqueur remporte 10 % de l'or de son adversaire.",
+          d_t: "⚔️ Donjons de 3 salles", d_p: "Explorez 10 étages croissants avec <code>/rpg dungeon</code>, soignez-vous avec des potions et chassez l'équipement légendaire. Tous les PV sont restaurés après chaque donjon, avec des paliers d'endurance quotidiens (12 runs complets/jour gratuits, 15 VIP) pour un progrès équilibré.",
+          f_t: "🔥 Duels PvP au tour par tour", f_p: "Défiez d'autres joueurs avec <code>/rpg fight</code> : attaque, magie, défense et potions. Règles fair-play : butin de 10 % d'or plafonné à 2 500g, protection d'écart de niveau (&gt;5 niveaux) et limite quotidienne par paire.",
           e_t: "🪙 Économie des joueurs", e_p: "Les menus privés <code>/economy shop</code> et inventaire gardent le chat propre. Récompenses quotidiennes, roulette aux gains rares, paris de casino et échanges sécurisés entre joueurs.",
-          v_t: "🛡️ Confidentialité et outils", v_p: "Vos messages ne sont jamais lus (pas d'intent <code>MessageContent</code>) et la permission <code>Administrator</code> n'est pas requise. Anti-raid, anti-spam, tickets et créateur d'embeds, tout est désactivé tant qu'un admin ne l'active pas.",
-          cmd: "Commandes", cmd_s: "Toutes les commandes sont des commandes slash. Commencez par /rpg profile et /rpg dungeon.",
+          v_t: "🛡️ Confidentialité et outils", v_p: "Vos messages ne sont jamais journalisés ni stockés — leur contenu n'est inspecté en mémoire que si un administrateur active explicitement Anti-Invite/Anti-Lien dans <code>/mod setup</code>. Permissions OAuth minimales (sans <code>Administrator</code>) ; anti-raid, anti-spam, tickets et embeds sont désactivés par défaut.",
+          cmd: "Commandes", cmd_s: "37 commandes slash publiques réparties en 6 catégories et 5 langues (EN, RU, UA, FR, ES). Commencez par /rpg profile et /rpg dungeon.",
           g_eco: "💰 Économie", g_soc: "💍 Social", g_info: "🏆 Infos", g_mod: "🛡️ Modération (admins)", g_srv: "🤝 Outils serveur",
           c_profile: "stats, équipement et bonus du héros", c_dungeon: "donjon, étages 1 à 10", c_fight: "duel PvP avec un joueur", c_equip: "équiper un objet",
           c_daily: "récompense quotidienne", c_shop: "boutique : potions, armes, armures, amulettes", c_spin: "roulette quotidienne", c_gamble: "mini-jeu d'or", c_trade: "échange avec un joueur",
@@ -221,21 +239,22 @@
           c_lb: "classements serveur, global et serveurs", c_lang: "langue : EN, RU, UA, FR, ES",
           c_modsetup: "anti-raid, anti-spam, anti-liens", c_modtools: "outils de modération",
           c_tickets: "panneau de tickets avec catégories", c_embed: "créateur d'embeds", c_partner: "partenariats entre serveurs",
-          notice: "✨ <strong>Développement actif :</strong> DeltaVerse évolue avec des mises à jour régulières, de nouvelles mécaniques RPG et les retours de la communauté sur notre serveur de support."
+          notice: "✨ <strong>Développement actif :</strong> vous aimez DeltaVerse ? Laissez un avis ou votez sur <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> et partagez vos retours sur notre serveur de support !"
         },
         es: {
           bv: "✓ Aplicación verificada por Discord", bd: "🚀 En desarrollo activo",
-          sub: "Un RPG que se juega directamente en el chat de Discord: mazmorras de 10 pisos, duelos PvP por turnos, economía e intercambio entre jugadores. Opcional para tu servidor: anti-raid y tickets. Nunca leemos tus mensajes.",
-          inv: "➕ Invitar a DeltaVerse", sup: "💬 Servidor de soporte", vip: "🌸 VIP en Ko-fi",
+          bc: "⚡ 37 comandos · 6 categorías", bp: "🔒 Permisos mínimos (sin Admin)",
+          sub: "Un RPG jugado directamente en Discord: mazmorras de 10 pisos, duelos PvP justos, economía e intercambio con 37 comandos slash en 5 idiomas. Anti-raid y tickets opcionales con permisos mínimos: tus mensajes nunca se registran ni almacenan.",
+          inv: "➕ Invitar a DeltaVerse", bb: "⭐ Reseñar / Votar en BotBoard", sup: "💬 Servidor de soporte", vip: "🌸 VIP en Ko-fi",
           how: "Así se ve", how_s: "Solo hay que recordar unos pocos comandos, el resto se hace con botones en el propio mensaje. Toca una captura para ampliarla.",
           cap_d: "<b>Mazmorras.</b> Combate por turnos: ataque, magia, defensa y pociones. Gana XP, oro y botín.",
           cap_p: "<b>Perfil del héroe.</b> Nivel, estadísticas STR / AGI / INT / LUK y equipo. Mejora tus stats con un clic.",
           cap_s: "<b>Ruleta diaria.</b> Oro, equipo raro u objetos legendarios cada día.",
-          d_t: "⚔️ Mazmorras de 3 salas", d_p: "Explora 10 pisos cada vez más difíciles con <code>/rpg dungeon</code>, elige tu camino, cúrate con pociones y busca equipo legendario exclusivo.",
-          f_t: "🔥 Duelos PvP por turnos", f_p: "Reta a otros jugadores con <code>/rpg fight</code>: ataque, magia, defensa y pociones. El ganador se lleva el 10 % del oro del rival.",
+          d_t: "⚔️ Mazmorras de 3 salas", d_p: "Explora 10 pisos crecientes con <code>/rpg dungeon</code>, cúrate con pociones y busca equipo legendario. El HP completo se restaura tras cada partida, con niveles diarios de resistencia (12 partidas completas/día gratis, 15 VIP) para un progreso justo.",
+          f_t: "🔥 Duelos PvP por turnos", f_p: "Reta a otros jugadores con <code>/rpg fight</code>: ataque, magia, defensa y pociones. Con reglas de juego limpio: botín del 10 % de oro con tope de 2.500g, protección por diferencia de nivel (&gt;5 niveles) y límite diario por pareja.",
           e_t: "🪙 Economía de jugadores", e_p: "Los menús privados de <code>/economy shop</code> e inventario mantienen el chat limpio. Recompensas diarias, ruleta con premios raros, apuestas de casino e intercambio seguro entre jugadores.",
-          v_t: "🛡️ Privacidad y herramientas", v_p: "Tus mensajes nunca se leen (sin intent <code>MessageContent</code>) y no se necesita el permiso <code>Administrator</code>. Incluye anti-raid, anti-spam, tickets y creador de embeds, todo desactivado hasta que un admin lo active.",
-          cmd: "Comandos", cmd_s: "Todos los comandos son comandos slash. Empieza con /rpg profile y /rpg dungeon.",
+          v_t: "🛡️ Privacidad y herramientas", v_p: "Tus mensajes nunca se registran ni almacenan — el contenido solo se inspecciona en memoria si un admin activa Anti-Invitaciones/Anti-Enlaces en <code>/mod setup</code>. Permisos OAuth mínimos (sin <code>Administrator</code>); anti-raid, anti-spam, tickets y embeds vienen desactivados por defecto.",
+          cmd: "Comandos", cmd_s: "37 comandos slash públicos en 6 categorías y 5 idiomas (EN, RU, UA, FR, ES). Empieza con /rpg profile y /rpg dungeon.",
           g_eco: "💰 Economía", g_soc: "💍 Social", g_info: "🏆 Info", g_mod: "🛡️ Moderación (admins)", g_srv: "🤝 Herramientas del servidor",
           c_profile: "estadísticas, equipo y bonus del héroe", c_dungeon: "mazmorra, pisos 1 a 10", c_fight: "duelo PvP con un jugador", c_equip: "equipar un objeto",
           c_daily: "recompensa diaria", c_shop: "tienda: pociones, armas, armaduras, amuletos", c_spin: "ruleta diaria", c_gamble: "minijuego de oro", c_trade: "intercambio con un jugador",
@@ -243,7 +262,7 @@
           c_lb: "rankings del servidor, global y de servidores", c_lang: "idioma: EN, RU, UA, FR, ES",
           c_modsetup: "anti-raid, anti-spam, anti-enlaces", c_modtools: "herramientas de moderación",
           c_tickets: "panel de tickets con categorías", c_embed: "creador de embeds", c_partner: "alianzas entre servidores",
-          notice: "✨ <strong>Desarrollo activo:</strong> DeltaVerse sigue creciendo con actualizaciones regulares, nuevas mecánicas RPG y mejoras basadas en los comentarios de la comunidad en nuestro servidor de soporte."
+          notice: "✨ <strong>Desarrollo activo:</strong> ¿te gusta DeltaVerse? Deja una reseña o vota en <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> y comparte tus ideas en nuestro servidor de soporte!"
         }
       };
       var els = document.querySelectorAll('[data-i18n]');
