@@ -3,166 +3,1014 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DeltaVerse — Anime RPG & Economy Discord Bot (EN, RU, UA, FR, ES)</title>
-  <meta name="description" content="DeltaVerse is a Discord-verified RPG bot with 37 public slash commands across 6 categories in 5 languages: 10-floor dungeons, fair-play PvP duels, economy, trading, anti-raid and tickets. Minimal OAuth permissions, no Administrator required." />
+  <title>DeltaVerse — Anime RPG, Neon AI &amp; Economy Discord Bot (EN, RU, UA, FR, ES)</title>
+  <meta name="description" content="DeltaVerse is a Discord-verified anime RPG &amp; Neon AI bot with 52 public slash commands across 7 categories in 5 native languages: 4 class trees, 10-floor animated dungeons, offline expeditions, no-break forge, pets, weekly World Boss, fair-play PvP, Server Wars &amp; economy. Minimal permissions (no Administrator or Manage Roles)." />
+  <link rel="icon" type="image/png" href="images/avatar.png" />
+  <link rel="apple-touch-icon" href="images/avatar.png" />
   <link rel="canonical" href="https://adeltaf.github.io/Deltaverse-legal/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DeltaVerse" />
   <meta property="og:url" content="https://adeltaf.github.io/Deltaverse-legal/" />
-  <meta property="og:title" content="DeltaVerse — Anime RPG &amp; Economy Discord Bot (EN, RU, UA, FR, ES)" />
-  <meta property="og:description" content="Discord-verified anime RPG bot with 37 slash commands across 6 categories: 10-floor dungeons, fair-play PvP duels, economy, trading, moderation &amp; tickets in 5 languages. No Administrator permission required." />
-  <meta property="og:image" content="https://adeltaf.github.io/Deltaverse-legal/images/dungeon.png" />
+  <meta property="og:title" content="DeltaVerse — Anime RPG, Neon AI &amp; Economy Discord Bot" />
+  <meta property="og:description" content="52 public slash commands in 5 native languages: 4 class trees, 10-floor animated dungeons, offline expeditions, no-break forge, pets, World Boss, Server Wars &amp; Neon AI chat mini-games. No Administrator or Manage Roles required." />
+  <meta property="og:image" content="https://adeltaf.github.io/Deltaverse-legal/images/banner.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="DeltaVerse — Anime RPG &amp; Economy Discord Bot (EN, RU, UA, FR, ES)" />
-  <meta name="twitter:description" content="Discord-verified anime RPG bot with 37 slash commands across 6 categories: 10-floor dungeons, fair-play PvP duels, economy, trading, moderation &amp; tickets in 5 languages. No Administrator permission required." />
-  <meta name="twitter:image" content="https://adeltaf.github.io/Deltaverse-legal/images/dungeon.png" />
+  <meta name="twitter:title" content="DeltaVerse — Anime RPG, Neon AI &amp; Economy Discord Bot" />
+  <meta name="twitter:description" content="52 public slash commands in 5 native languages: 4 class trees, 10-floor animated dungeons, offline expeditions, no-break forge, pets, World Boss, Server Wars &amp; Neon AI chat mini-games. No Administrator or Manage Roles required." />
+  <meta name="twitter:image" content="https://adeltaf.github.io/Deltaverse-legal/images/banner.png" />
   <style>
-    :root { --bg: #0d0b14; --card: #161324; --border: #2c2644; --pink: #ff7eb6; --purple: #a855f7; --gold: #facc15; --green: #4ade80; --text: #f3f1fa; --muted: #a19bb8; }
+    :root {
+      --bg: #0E1220;
+      --card: #151B2E;
+      --surface: #1B233B;
+      --surface-2: #222C4A;
+      --border: #26314F;
+      --cyan: #38D9FF;
+      --lavender: #DF7BFF;
+      --mint: #5CE1B8;
+      --gold: #FACC15;
+      --text: #EDF2FF;
+      --muted: #98A6C7;
+      --dc-bg: #2B2D31;
+      --dc-embed: #232428;
+      --dc-btn: #4E5058;
+      --dc-primary: #5865F2;
+      --dc-green: #248046;
+      --dc-text: #DBDEE1;
+      --dc-muted: #949BA4;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at top right, rgba(168,85,247,.22), transparent 45%), radial-gradient(circle at top left, rgba(255,126,182,.18), transparent 40%), var(--bg); color: var(--text); line-height: 1.6; }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px 64px; }
-    .hero { text-align: center; padding: 28px 24px 44px; background: rgba(22,19,36,.85); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
-    .lang { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-bottom: 18px; }
-    .lang button { font: inherit; font-size: .8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; background: #211c36; border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
-    .lang button.on { color: var(--text); border-color: var(--purple); }
-    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
-    .badge { font-size: .82rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; background: #211c36; border: 1px solid var(--border); color: var(--text); }
-    .badge.verified { border-color: rgba(88,101,242,.6); color: #a5b4fc; }
-    .badge.dev { border-color: rgba(74,222,128,.45); color: var(--green); }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 12px; background: linear-gradient(90deg, var(--pink), var(--purple), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .subtitle { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.05rem; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(56,217,255,.11), transparent 44%),
+        radial-gradient(circle at top left, rgba(223,123,255,.10), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    code {
+      background: var(--surface);
+      color: #BDEFFF;
+      border: 1px solid rgba(56,217,255,.18);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: .85em;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+    /* Topbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14,18,32,.86);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(38,49,79,.7);
+    }
+    .topbar {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: .98rem;
+      text-decoration: none;
+      letter-spacing: .01em;
+    }
+    .brand-mini img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1.5px solid var(--cyan);
+      object-fit: cover;
+    }
+    .topnav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .topnav a {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .topnav a:hover { color: var(--cyan); }
+    .lang { display: flex; flex-wrap: nowrap; gap: 4px; }
+    .lang button {
+      font: inherit;
+      font-size: .76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease;
+    }
+    .lang button:hover { color: var(--text); }
+    .lang button.on { color: var(--cyan); border-color: var(--cyan); }
+
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px 20px 56px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 0;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 54px rgba(0,0,0,.45);
+    }
+    .hero-banner {
+      position: relative;
+      height: clamp(110px, 21vw, 215px);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(14,18,32,0) 50%, rgba(21,27,46,.96) 100%);
+      pointer-events: none;
+    }
+    .hero-body { padding: 0 28px 34px; }
+    .hero-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--card);
+      box-shadow: 0 0 0 2px var(--cyan), 0 8px 24px rgba(0,0,0,.45);
+      margin: -46px auto 14px;
+      position: relative;
+      z-index: 2;
+      display: block;
+      background: var(--card);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: .8rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .badge.verified { border-color: rgba(56,217,255,.45); color: #B8F2FF; }
+    .badge.safe { border-color: rgba(92,225,184,.45); color: var(--mint); }
+    h1 {
+      font-size: clamp(1.65rem, 3.8vw, 2.55rem);
+      line-height: 1.18;
+      margin: 0 auto 10px;
+      max-width: 760px;
+      background: linear-gradient(90deg, var(--cyan), var(--lavender), var(--mint));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 660px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: transform .15s ease, opacity .15s ease; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: .96rem;
+      text-decoration: none;
+      transition: transform .15s ease, opacity .15s ease;
+    }
     .btn:hover { transform: translateY(-2px); opacity: .95; }
-    .btn-primary { background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; }
-    .btn-secondary { background: #231e38; border: 1px solid var(--border); color: var(--text); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--lavender)); color: #0B1020; }
+    .btn-secondary { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
     .btn-gold { background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); color: var(--gold); }
-    .btn-botboard { background: rgba(88,101,242,.18); border: 1px solid rgba(129,140,248,.55); color: #c7d2fe; }
-    h2.section { margin: 48px 0 6px; font-size: 1.5rem; }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .stat b {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      color: var(--cyan);
+    }
+    .stat span { font-size: .82rem; color: var(--muted); }
+
+    /* Sections */
+    h2.section { margin: 44px 0 6px; font-size: 1.48rem; }
     p.lead { margin: 0 0 18px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 28px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
-    .card h3 { margin: 0 0 8px; font-size: 1.12rem; color: var(--pink); }
-    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
-    .shot { margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-    .shot button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-    .shot img { display: block; width: 100%; height: auto; }
-    .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: .9rem; }
+
+    /* 3-Step Onboarding */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      color: var(--mint);
+      background: rgba(92,225,184,.11);
+      border: 1px solid rgba(92,225,184,.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 1.04rem; color: var(--text); }
+    .step-card p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+    /* Interactive 5-Tab Showcase */
+    .showcase-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .15s ease, color .15s ease, background .15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(56,217,255,.45); }
+    .tab-btn.active {
+      background: var(--surface-2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .showcase-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .showcase-panel.active { display: block; }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .panel-copy h3 { margin: 0 0 10px; font-size: 1.2rem; color: var(--cyan); }
+    .panel-copy ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .94rem; }
+    .panel-copy li { margin-bottom: 9px; }
+    .panel-copy li strong { color: var(--text); }
+
+    /* Discord Embed Mockup */
+    .dc-msg {
+      background: var(--dc-bg);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: .84rem;
+      color: var(--dc-text);
+      text-align: left;
+    }
+    .dc-cmd-used {
+      font-size: .75rem;
+      color: var(--dc-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dc-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dc-ava {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .dc-name { font-weight: 700; color: #fff; font-size: .88rem; }
+    .dc-app {
+      font-size: .64rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      background: var(--dc-primary);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .dc-reply-text { margin: 0 0 8px; color: var(--dc-text); line-height: 1.45; }
+    .dc-embed {
+      background: var(--dc-embed);
+      border-left: 4px solid var(--cyan);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .dc-embed.lav { border-left-color: var(--lavender); }
+    .dc-embed.mint { border-left-color: var(--mint); }
+    .dc-embed-title { font-weight: 700; color: #fff; margin-bottom: 5px; font-size: .88rem; }
+    .dc-embed-body { color: var(--dc-text); font-size: .81rem; line-height: 1.45; }
+    .dc-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dc-field b { display: block; color: #fff; font-size: .76rem; }
+    .dc-field span { color: var(--dc-muted); font-size: .78rem; }
+    .dc-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .dc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: #fff;
+      background: var(--dc-btn);
+    }
+    .dc-btn.p { background: var(--dc-primary); }
+    .dc-btn.g { background: var(--dc-green); }
+
+    /* Screenshots */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .shot {
+      margin: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 220px;
+      padding: 8px;
+      border: 0;
+      background: radial-gradient(circle at top right, rgba(56,217,255,.10), transparent 55%), radial-gradient(circle at bottom left, rgba(223,123,255,.09), transparent 55%), #0D1221;
+      cursor: zoom-in;
+    }
+    .shot img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      transition: transform .2s ease;
+    }
+    .shot button:hover img { transform: scale(1.02); }
+    .shot figcaption { padding: 12px 16px; color: var(--muted); font-size: .89rem; }
     .shot figcaption b { color: var(--text); }
-    .cmds { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .cmds ul { list-style: none; margin: 0; padding: 0; }
-    .cmds li { padding: 7px 0; border-top: 1px solid var(--border); font-size: .92rem; color: var(--muted); }
-    .cmds li:first-child { border-top: 0; }
-    .cmds li code { display: inline-block; margin: 0 6px 2px 0; }
-    .notice { margin-top: 22px; padding: 16px 20px; border-radius: 14px; background: rgba(168,85,247,.08); border: 1px solid rgba(168,85,247,.3); text-align: center; color: #dcd6f7; font-size: .95rem; }
-    code { background: #231e38; color: #f5d0fe; padding: 2px 6px; border-radius: 6px; font-size: .88rem; }
-    footer { margin-top: 36px; text-align: center; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-    footer a { color: var(--pink); text-decoration: none; }
+
+    /* Filterable Command Explorer */
+    .cmd-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cmd-tab {
+      font: inherit;
+      font-size: .84rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .cmd-tab:hover { color: var(--text); border-color: rgba(56,217,255,.45); }
+    .cmd-tab.active {
+      background: var(--surface-2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .cmds {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .cmd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .cmd-card.hidden { display: none; }
+    .cmd-card.wide { grid-column: 1 / -1; }
+    .cmd-card h3 { margin: 0 0 10px; font-size: 1.08rem; color: var(--cyan); }
+    .cmd-card ul { list-style: none; margin: 0; padding: 0; }
+    .cmd-card.wide ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0 24px;
+    }
+    .cmd-card li {
+      padding: 7px 0;
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .cmd-card:not(.wide) li:first-child { border-top: 0; }
+    .cmd-copy {
+      font: inherit;
+      padding: 0;
+      margin: 0 7px 2px 0;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .cmd-copy code {
+      transition: border-color .15s ease, background .15s ease;
+    }
+    .cmd-copy:hover code {
+      border-color: var(--cyan);
+      background: var(--surface-2);
+    }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; }
+    .faq details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      color: var(--cyan);
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin: 10px 0 0; color: var(--muted); font-size: .93rem; }
+
+    /* Support & VIP Card */
+    .support-box {
+      margin-top: 38px;
+      padding: 26px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(56,217,255,.08), rgba(223,123,255,.08)), var(--card);
+      border: 1px solid rgba(56,217,255,.28);
+      text-align: center;
+    }
+    .support-box h2 { margin: 0 0 8px; font-size: 1.32rem; color: var(--text); }
+    .support-box p { margin: 0 auto 18px; max-width: 600px; color: var(--muted); font-size: .95rem; }
+
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(8,6,14,.92); cursor: zoom-out; overflow: auto; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-2);
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      z-index: 60;
+      box-shadow: 0 10px 28px rgba(0,0,0,.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(8,11,20,.92);
+      cursor: zoom-out;
+      overflow: auto;
+    }
     .lightbox.open { display: flex; }
     .lightbox img { width: min(96vw, 1200px); max-height: 94vh; object-fit: contain; border-radius: 10px; }
     .lightbox .x { position: fixed; top: 12px; right: 16px; font-size: 2rem; line-height: 1; color: var(--text); background: none; border: 0; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .panel-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .topnav { display: none; }
+    }
+    @media (max-width: 520px) {
+      .wrap { padding: 14px 14px 48px; }
+      .topbar { padding: 8px 14px; }
+      .hero-body { padding: 0 16px 24px; }
+      .hero-avatar { width: 78px; height: 78px; margin: -39px auto 10px; }
+      .badges { gap: 6px; margin-bottom: 10px; }
+      .badge { font-size: .73rem; padding: 3px 9px; }
+      .subtitle { font-size: .93rem; margin-bottom: 16px; }
+      .actions { gap: 10px; }
+      .btn { width: 100%; padding: 11px 16px; font-size: .92rem; }
+      .showcase-panel { padding: 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="hero">
-      <div class="lang">
+  <header class="topbar-wrap">
+    <div class="topbar">
+      <a class="brand-mini" href="#">
+        <img src="images/avatar.png" alt="DeltaVerse" width="26" height="26" />
+        <span>DeltaVerse</span>
+      </a>
+      <nav class="topnav" aria-label="Page sections">
+        <a href="#start" data-i18n="nav_start">Start</a>
+        <a href="#showcase" data-i18n="nav_show">Features</a>
+        <a href="#commands" data-i18n="nav_cmds">Commands</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+      <div class="lang" aria-label="Language switcher">
         <button type="button" data-l="en" class="on">EN</button>
         <button type="button" data-l="ru">RU</button>
         <button type="button" data-l="uk">UA</button>
         <button type="button" data-l="fr">FR</button>
         <button type="button" data-l="es">ES</button>
       </div>
-      <div class="badges">
-        <span class="badge verified" data-i18n="bv">✓ Verified Discord App</span>
-        <span class="badge dev" data-i18n="bd">🚀 Active Development</span>
-        <span class="badge" data-i18n="bc">⚡ 37 Commands · 6 Categories</span>
-        <span class="badge" data-i18n="bp">🔒 Minimal Perms (No Admin)</span>
-        <span class="badge">🇬🇧 EN · 🇷🇺 RU · 🇺🇦 UA · 🇫🇷 FR · 🇪🇸 ES</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="hero-banner">
+        <img src="images/banner.png" alt="DeltaVerse banner" />
       </div>
-      <h1>DeltaVerse</h1>
-      <p class="subtitle" data-i18n="sub">An RPG you play right in Discord chat: 10-floor dungeons, fair-play PvP duels, a player economy and trading across 37 slash commands in 5 languages. Plus optional anti-raid and tickets with minimal permissions — messages are never logged or stored.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=274878254080&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" data-i18n="inv">➕ Invite DeltaVerse</a>
-        <a class="btn btn-botboard" href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer" data-i18n="bb">⭐ Vote / Review on BotBoard</a>
-        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" rel="noopener noreferrer" data-i18n="sup">💬 Support Server</a>
-        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" rel="noopener noreferrer" data-i18n="vip">🌸 VIP on Ko-fi</a>
+      <div class="hero-body">
+        <img class="hero-avatar" src="images/avatar.png" alt="DeltaVerse avatar" width="92" height="92" />
+        <div class="badges">
+          <span class="badge verified" data-i18n="bv">✓ Verified Discord App</span>
+          <span class="badge safe" data-i18n="bp">🔒 No Admin / Manage Roles</span>
+          <span class="badge" data-i18n="bc">⚡ 52 Commands · 5 Languages</span>
+        </div>
+        <h1 data-i18n="h1">Anime RPG, Neon AI &amp; Economy for Discord</h1>
+        <p class="subtitle" data-i18n="sub">4 class trees, 10-floor animated dungeons, no-break forge, pets, Server Wars, and Neon AI chat mini-games — with zero channel spam and automod off by default. Start in 10 seconds with <code>/rpg hub</code>.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=274878254080&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" data-i18n="inv">➕ Invite DeltaVerse</a>
+          <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" rel="noopener noreferrer" data-i18n="sup">💬 Try on Support Server</a>
+        </div>
       </div>
     </section>
 
-    <h2 class="section" data-i18n="how">How it looks</h2>
-    <p class="lead" data-i18n="how_s">Only a handful of commands to remember, the rest is buttons right in the message. Tap a screenshot to enlarge it.</p>
+    <section class="stats" aria-label="Key highlights">
+      <div class="stat"><b>52</b><span data-i18n="st_1">Public Slash Commands</span></div>
+      <div class="stat"><b>5</b><span data-i18n="st_2">Native Languages</span></div>
+      <div class="stat"><b>4</b><span data-i18n="st_3">3-Tier Class Trees</span></div>
+      <div class="stat"><b>0</b><span data-i18n="st_4">Join Spam &amp; Admin Perms</span></div>
+    </section>
+
+    <h2 class="section" id="start" data-i18n="start_t">Start in 30 seconds</h2>
+    <p class="lead" data-i18n="start_s">No heavy setup, no channel clutter, and no dangerous permissions.</p>
+    <section class="steps">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3 data-i18n="s1_t">Invite safely</h3>
+        <p data-i18n="s1_p">No <code>Administrator</code> or <code>Manage Roles</code>. Sends only one polite DM to the inviter — zero spam in server channels.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3 data-i18n="s2_t">Run /rpg hub or @ping Neon</h3>
+        <p data-i18n="s2_p">Pick a class, dive into 10-floor dungeons, or launch an AI chat &amp; <code>/neon play</code> mini-game in seconds.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h3 data-i18n="s3_t">Play solo or unite your server</h3>
+        <p data-i18n="s3_p">Farm offline expeditions, defeat the weekly World Boss, and win weekly Server Wars for <strong>+5% XP &amp; Gold</strong>.</p>
+      </div>
+    </section>
+
+    <h2 class="section" id="showcase" data-i18n="show_t">What's inside DeltaVerse</h2>
+    <p class="lead" data-i18n="show_s">Pick a pillar below to preview how DeltaVerse looks and plays right inside Discord.</p>
+
+    <div class="showcase-tabs" role="tablist" aria-label="Feature pillars">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="rpg" data-i18n="tab_rpg">⚔️ RPG &amp; Classes</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ai" data-i18n="tab_ai">✨ Neon AI</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pvp" data-i18n="tab_pvp">🔥 PvP &amp; Server Wars</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="eco" data-i18n="tab_eco">🪙 Economy &amp; Social</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="adm" data-i18n="tab_adm">🛡️ For Admins</button>
+    </div>
+
+    <section class="showcase">
+      <!-- Tab 1: RPG -->
+      <div class="showcase-panel active" data-panel="rpg">
+        <div class="panel-grid">
+          <div class="panel-copy">
+            <h3 data-i18n="p1_h">Deep Chat RPG — Zero Item Breakage</h3>
+            <ul>
+              <li data-i18n="p1_1"><strong>4 Class Trees + Ults (<code>/rpg class</code>):</strong> Evolve through 3 tiers (<em>Ronin→Samurai→Kensei</em>, <em>Apprentice→Battlemage→Archmage</em>, <em>Rogue→Assassin→Shadow Phantom</em>, <em>Squire→Paladin→Sakura Templar</em>) with passives and a <code>0–100%</code> Ult gauge.</li>
+              <li data-i18n="p1_2"><strong>10-Floor Animated Dungeons (<code>/rpg dungeon</code>):</strong> 10 biomes, 7 random fork events, and a fair daily budget (<code>15 Free</code> / <code>22 VIP</code>, resets <code>00:00 UTC</code>).</li>
+              <li data-i18n="p1_3"><strong>No-Break Forge &amp; Offline Expeditions:</strong> Upgrade gear up to <code>+10</code> in <code>/rpg forge</code> (<code>+1..+3</code> 100% safe, items never break or downgrade), send offline runs for <code>30m–12h</code> (<code>/rpg expedition</code>), and raise <code>8</code> pet species (<code>/rpg pet</code>).</li>
+            </ul>
+          </div>
+          <div class="dc-msg" aria-label="Discord RPG preview">
+            <div class="dc-cmd-used"><span data-i18n="dc_used_rpg">used</span> <code>/rpg dungeon</code></div>
+            <div class="dc-head">
+              <img class="dc-ava" src="images/avatar.png" alt="DeltaVerse" width="28" height="28" />
+              <span class="dc-name">DeltaVerse</span>
+              <span class="dc-app">APP</span>
+            </div>
+            <div class="dc-embed">
+              <div class="dc-embed-title" data-i18n="mk1_t">⚔️ Floor 7 · Cyber Shrine — Boss</div>
+              <div class="dc-embed-body" data-i18n="mk1_b">Class: <b>Kensei</b> (Tier 3) · Forge: <code>+4 Safe</code> · Pet: Kitsune<br/>Ult Gauge: <b>100% READY</b> · Daily Runs: <code>14 / 15</code></div>
+              <div class="dc-fields">
+                <div class="dc-field"><b data-i18n="mk1_f1k">Expedition</b><span data-i18n="mk1_f1v">4h Auto-Run · Ready</span></div>
+                <div class="dc-field"><b data-i18n="mk1_f2k">Fork Event</b><span data-i18n="mk1_f2v">Alchemist · +30% Drop</span></div>
+              </div>
+              <div class="dc-btns">
+                <span class="dc-btn p" data-i18n="mk1_b1">⚔️ Attack</span>
+                <span class="dc-btn g" data-i18n="mk1_b2">⚡ Ult 100%</span>
+                <span class="dc-btn" data-i18n="mk1_b3">🧪 Potion</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Neon AI -->
+      <div class="showcase-panel" data-panel="ai">
+        <div class="panel-grid">
+          <div class="panel-copy">
+            <h3 data-i18n="p2_h">Neon AI Companion &amp; Chat Mini-Games</h3>
+            <ul>
+              <li data-i18n="p2_1"><strong>Natural Chat &amp; Vision:</strong> Ping <code>@DeltaVerse</code>, reply to her messages, or use a dedicated AI channel. Understands up to 2 attached images, Discord Embeds, and replies automatically in your language.</li>
+              <li data-i18n="p2_2"><strong>4 AI Mini-Games (<code>/neon play</code>):</strong> Play 🎯 <b>Quiz</b> (5 rounds on any topic), 🔍 <b>3 Hints</b>, 🗺️ <b>Mini-Adventure</b>, and ⚖️ <b>Neon Court</b> (1v1 debates with AI verdict) right in chat.</li>
+              <li data-i18n="p2_3"><strong>Memory &amp; Instant TL;DR:</strong> Stores up to <code>5</code> short facts via <code>/neon memory</code> (view or wipe anytime) and summarizes the last <code>10–80</code> messages with <code>/neon tldr</code> without logging chat.</li>
+            </ul>
+          </div>
+          <div class="dc-msg" aria-label="Discord Neon AI preview">
+            <div class="dc-cmd-used"><span data-i18n="dc_used_ai">used</span> <code>/neon play</code></div>
+            <div class="dc-head">
+              <img class="dc-ava" src="images/avatar.png" alt="DeltaVerse" width="28" height="28" />
+              <span class="dc-name">DeltaVerse</span>
+              <span class="dc-app">APP</span>
+            </div>
+            <p class="dc-reply-text" data-i18n="mk2_say">Pick a game for this channel! Or just reply to me with a meme or screenshot.</p>
+            <div class="dc-embed lav">
+              <div class="dc-embed-title" data-i18n="mk2_t">✨ Neon AI Arcade — Live in Chat</div>
+              <div class="dc-embed-body" data-i18n="mk2_b">Memory: <code>2 / 5 facts</code> · <code>/neon tldr</code> ready (10–80 msgs)</div>
+              <div class="dc-btns">
+                <span class="dc-btn p" data-i18n="mk2_b1">🎯 Quiz</span>
+                <span class="dc-btn" data-i18n="mk2_b2">🔍 3 Hints</span>
+                <span class="dc-btn" data-i18n="mk2_b3">🗺️ Mini-Adventure</span>
+                <span class="dc-btn g" data-i18n="mk2_b4">⚖️ Neon Court</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: PvP & Server Wars -->
+      <div class="showcase-panel" data-panel="pvp">
+        <div class="panel-grid">
+          <div class="panel-copy">
+            <h3 data-i18n="p3_h">Fair-Play PvP, World Boss &amp; Server Wars</h3>
+            <ul>
+              <li data-i18n="p3_1"><strong>Tactical PvP (<code>/rpg fight</code>):</strong> Turn-based duels with class Ults, strict <code>±5</code> level protection, and loot caps (<code>5,000g/duel</code>, <code>15,000g/day</code>, max 3 loot duels/24h per pair).</li>
+              <li data-i18n="p3_2"><strong>Weekly Server World Boss (<code>/rpg boss</code>):</strong> 4 rotating bosses, <code>3</code> daily hits (<code>4</code> VIP) plus passive damage from dungeon clears, with a server damage leaderboard.</li>
+              <li data-i18n="p3_3"><strong>Server Wars (<code>/info leaderboard</code>):</strong> Weekly Mon–Sun UTC seasons with anti-alt filters (&lt;24h accounts excluded). Winning server earns <strong>+5% XP &amp; Gold</strong> and the <em>Season Champion</em> title.</li>
+            </ul>
+          </div>
+          <div class="dc-msg" aria-label="Discord Server Wars preview">
+            <div class="dc-cmd-used"><span data-i18n="dc_used_pvp">used</span> <code>/info leaderboard</code></div>
+            <div class="dc-head">
+              <img class="dc-ava" src="images/avatar.png" alt="DeltaVerse" width="28" height="28" />
+              <span class="dc-name">DeltaVerse</span>
+              <span class="dc-app">APP</span>
+            </div>
+            <div class="dc-embed mint">
+              <div class="dc-embed-title" data-i18n="mk3_t">🏆 Server Wars &amp; World Boss</div>
+              <div class="dc-embed-body" data-i18n="mk3_b">#1 <b>Astral Guild</b> — 14,820 pts (Active Buff: <code>+5% XP &amp; Gold</code>)<br/>World Boss: <b>Abyssal Leviathan</b> · HP 28%</div>
+              <div class="dc-fields">
+                <div class="dc-field"><b data-i18n="mk3_f1k">PvP Fair-Play</b><span data-i18n="mk3_f1v">±5 lvl · 5k/duel cap</span></div>
+                <div class="dc-field"><b data-i18n="mk3_f2k">Season Cycle</b><span data-i18n="mk3_f2v">Weekly Mon–Sun UTC</span></div>
+              </div>
+              <div class="dc-btns">
+                <span class="dc-btn p" data-i18n="mk3_b1">🔥 Challenge</span>
+                <span class="dc-btn g" data-i18n="mk3_b2">🐉 Hit Boss (3/3)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Economy & Social -->
+      <div class="showcase-panel" data-panel="eco">
+        <div class="panel-grid">
+          <div class="panel-copy">
+            <h3 data-i18n="p4_h">Anti-P2W Economy, Safe Trades &amp; Social</h3>
+            <ul>
+              <li data-i18n="p4_1"><strong>Daily Streaks &amp; Roulette:</strong> <code>/economy daily</code> scales up to <code>+60%</code> streak bonus + Day-7 reward. <code>/economy spin</code> (<code>1x Free</code> / <code>2x VIP</code>) even has a chance to drop a <strong>free VIP voucher</strong>!</li>
+              <li data-i18n="p4_2"><strong>Clean Menus &amp; Safe Trading:</strong> Private <code>/economy shop</code> (20 items) keeps chat uncluttered, and <code>/economy trade</code> uses two-step lock confirmation.</li>
+              <li data-i18n="p4_3"><strong>Marriages &amp; Anime Reactions:</strong> <code>/marry</code> grants <strong>+5% XP &amp; Gold</strong> and a shared <code>/marriage</code> card, alongside 15 <code>/action</code> GIFs and safe <code>/image</code> search.</li>
+            </ul>
+          </div>
+          <div class="dc-msg" aria-label="Discord Economy preview">
+            <div class="dc-cmd-used"><span data-i18n="dc_used_eco">used</span> <code>/economy spin</code></div>
+            <div class="dc-head">
+              <img class="dc-ava" src="images/avatar.png" alt="DeltaVerse" width="28" height="28" />
+              <span class="dc-name">DeltaVerse</span>
+              <span class="dc-app">APP</span>
+            </div>
+            <div class="dc-embed">
+              <div class="dc-embed-title" data-i18n="mk4_t">🎡 Daily Roulette — Rare Drop!</div>
+              <div class="dc-embed-body" data-i18n="mk4_b">You won: <b>VIP Voucher (7 Days)</b> + <code>1,250g</code><br/>Daily Streak: <b>Day 7</b> (+60% + Potion)</div>
+              <div class="dc-btns">
+                <span class="dc-btn g" data-i18n="mk4_b1">🤝 Safe Trade</span>
+                <span class="dc-btn p" data-i18n="mk4_b2">💍 Marriage +5%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 5: For Admins -->
+      <div class="showcase-panel" data-panel="adm">
+        <div class="panel-grid">
+          <div class="panel-copy">
+            <h3 data-i18n="p5_h">Built for Server Owners — Zero Bloat</h3>
+            <ul>
+              <li data-i18n="p5_1"><strong>Minimal Permissions:</strong> Verified Discord App requiring no <code>Administrator</code> and no <code>Manage Roles</code>. Auto-sets server language and greets only the inviter via polite DM.</li>
+              <li data-i18n="p5_2"><strong>Optional Auto-Mod (<code>/mod setup</code>):</strong> Anti-raid, anti-spam, and anti-invite/anti-link are <strong>off by default</strong>. Regular messages are never logged or stored.</li>
+              <li data-i18n="p5_3"><strong>Community Utilities:</strong> Private ticket threads (<code>/admin setup-tickets</code>), custom Embed builder (<code>/admin embed</code>), and anti-duplicate server partnerships (<code>/partner</code>).</li>
+            </ul>
+          </div>
+          <div class="dc-msg" aria-label="Discord Admin preview">
+            <div class="dc-cmd-used"><span data-i18n="dc_used_adm">used</span> <code>/mod setup</code></div>
+            <div class="dc-head">
+              <img class="dc-ava" src="images/avatar.png" alt="DeltaVerse" width="28" height="28" />
+              <span class="dc-name">DeltaVerse</span>
+              <span class="dc-app">APP</span>
+            </div>
+            <div class="dc-embed mint">
+              <div class="dc-embed-title" data-i18n="mk5_t">🛡️ Server Safety &amp; Admin Panel</div>
+              <div class="dc-embed-body" data-i18n="mk5_b">OAuth Perms: <code>Minimal (No Admin)</code><br/>Auto-Mod: <b>OFF by default</b> · Message Logs: <b>Never stored</b></div>
+              <div class="dc-fields">
+                <div class="dc-field"><b data-i18n="mk5_f1k">Tickets</b><span data-i18n="mk5_f1v">Private Threads Ready</span></div>
+                <div class="dc-field"><b data-i18n="mk5_f2k">Partners</b><span data-i18n="mk5_f2v">Anti-Duplicate + Stats</span></div>
+              </div>
+              <div class="dc-btns">
+                <span class="dc-btn" data-i18n="mk5_b1">🎫 Setup Tickets</span>
+                <span class="dc-btn p" data-i18n="mk5_b2">⚙️ Toggle Anti-Raid</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section" id="screens" data-i18n="how">Real Discord screenshots</h2>
+    <p class="lead" data-i18n="how_s">Most actions work through buttons right inside the message. Tap any screenshot to enlarge.</p>
     <section class="shots">
       <figure class="shot">
-        <button type="button"><img src="images/dungeon.png" alt="DeltaVerse dungeon battle with Attack, Magic, Defend and Use Potion buttons" loading="lazy" /></button>
-        <figcaption data-i18n="cap_d"><b>Dungeons.</b> Turn-based combat with attack, magic, defend and potions. Win rooms for XP, gold and drops.</figcaption>
+        <button type="button"><img src="images/rpg-hub.jpg" alt="DeltaVerse RPG Command Center hub with class, pet, dungeon budget, expedition, World Boss and 13 action buttons" loading="lazy" /></button>
+        <figcaption data-i18n="cap_hub"><b>RPG Hub (<code>/rpg hub</code>).</b> Class, pet, dungeon budget, expeditions, World Boss &amp; 13 quick buttons in one dashboard.</figcaption>
       </figure>
       <figure class="shot">
-        <button type="button"><img src="images/profile.png" alt="DeltaVerse hero profile with level, stats, gear and stat upgrade buttons" loading="lazy" /></button>
-        <figcaption data-i18n="cap_p"><b>Hero profile.</b> Level, STR / AGI / INT / LUK stats and gear. Upgrade stats with one click.</figcaption>
+        <button type="button"><img src="images/neon-play.jpg" alt="DeltaVerse Neon Mini-Games Hub with Quiz, 3 Clues, Adventure and Neon Court buttons" loading="lazy" /></button>
+        <figcaption data-i18n="cap_nplay"><b>Neon Mini-Games (<code>/neon play</code>).</b> Quiz, 3 Clues, Mini Adventure &amp; Neon Court right inside chat.</figcaption>
       </figure>
       <figure class="shot">
-        <button type="button"><img src="images/spin.png" alt="DeltaVerse daily spin awarding a Legendary amulet" loading="lazy" /></button>
-        <figcaption data-i18n="cap_s"><b>Daily spin.</b> Gold, rare gear or Legendary items every day.</figcaption>
+        <button type="button"><img src="images/rpg-forge.jpg" alt="DeltaVerse Blacksmith Forge showing +3 to +4 upgrade with no gear destruction" loading="lazy" /></button>
+        <figcaption data-i18n="cap_forge"><b>Blacksmith Forge (<code>/rpg forge</code>).</b> <code>+1..+3</code> is 100% safe — failed upgrades never destroy or downgrade gear.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button"><img src="images/neon-chat.jpg" alt="DeltaVerse Neon AI natural conversation in Discord chat via @mention" loading="lazy" /></button>
+        <figcaption data-i18n="cap_nchat"><b>Neon AI Chat (<code>@DeltaVerse</code>).</b> Natural conversation by ping or Reply, understanding images &amp; Embeds.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button"><img src="images/rpg-dungeon.jpg" alt="DeltaVerse dungeon battle on Floor 6 with Attack, Magic, Defend, Use Potion and Ultimate buttons" loading="lazy" /></button>
+        <figcaption data-i18n="cap_d"><b>Dungeons (<code>/rpg dungeon</code>).</b> Animated turn-based combat with attack, magic, defend, potions &amp; 7 random events.</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button"><img src="images/rpg-achievements.jpg" alt="DeltaVerse RPG Achievements and Titles tracker showing 10 milestones and title selector" loading="lazy" /></button>
+        <figcaption data-i18n="cap_ach"><b>Achievements &amp; Titles (<code>/rpg achievements</code>).</b> Unlock 10 RPG milestones, claim gold rewards &amp; equip custom titles.</figcaption>
       </figure>
     </section>
 
-    <section class="grid">
-      <div class="card"><h3 data-i18n="d_t">⚔️ 3-Room PvE Dungeons</h3><p data-i18n="d_p">Explore 10 escalating floors with <code>/rpg dungeon</code>, heal mid-run with potions, and hunt Legendary gear. Full HP is restored after every run, with countdown stamina (12/12 free, 15/15 VIP, +1 every hour) and fatigued fallback for fair progression.</p></div>
-      <div class="card"><h3 data-i18n="f_t">🔥 Turn-Based PvP Duels</h3><p data-i18n="f_p">Challenge players with <code>/rpg fight</code> in tactical turn-based duels: attack, magic, defend, and potions. Fair-play protection applies: 10% gold loot capped at 2,500g, level-gap protection (&gt;5 levels), and a daily pair cap.</p></div>
-      <div class="card"><h3 data-i18n="e_t">🪙 Rich Player Economy</h3><p data-i18n="e_p">Private <code>/economy shop</code> and inventory menus keep chat clean. Daily rewards, a roulette with rare drops, casino bets, and safe player trading.</p></div>
-      <div class="card"><h3 data-i18n="v_t">🛡️ Privacy-First &amp; Tools</h3><p data-i18n="v_p">Messages are never logged or stored — content is only inspected transiently in-memory if a server admin explicitly enables Anti-Invite/Anti-Link in <code>/mod setup</code>. Uses minimal OAuth permissions (no <code>Administrator</code> required), with anti-raid, anti-spam, tickets and embed tools all off by default.</p></div>
-    </section>
+    <h2 class="section" id="commands" data-i18n="cmd">Command explorer</h2>
+    <p class="lead" data-i18n="cmd_s">52 public slash commands across 7 categories in 5 native languages (EN, RU, UA, FR, ES). Click any command to copy.</p>
 
-    <h2 class="section" data-i18n="cmd">Commands</h2>
-    <p class="lead" data-i18n="cmd_s">37 public slash commands across 6 categories in 5 languages (EN, RU, UA, FR, ES). Start with /rpg profile and /rpg dungeon.</p>
+    <div class="cmd-filters" role="tablist" aria-label="Command categories">
+      <button type="button" class="cmd-tab active" data-cat="rpg" data-i18n="cf_rpg">⚔️ RPG</button>
+      <button type="button" class="cmd-tab" data-cat="ai" data-i18n="cf_ai">✨ Neon AI</button>
+      <button type="button" class="cmd-tab" data-cat="eco" data-i18n="cf_eco">💰 Economy</button>
+      <button type="button" class="cmd-tab" data-cat="soc" data-i18n="cf_soc">💍 Social</button>
+      <button type="button" class="cmd-tab" data-cat="info" data-i18n="cf_info">🏆 Info</button>
+      <button type="button" class="cmd-tab" data-cat="mod" data-i18n="cf_mod">🛡️ Mod</button>
+      <button type="button" class="cmd-tab" data-cat="srv" data-i18n="cf_srv">🤝 Server</button>
+      <button type="button" class="cmd-tab" data-cat="all" data-i18n="cf_all">All (7)</button>
+    </div>
+
     <section class="cmds">
-      <div class="card"><h3>⚔️ RPG</h3><ul>
-        <li><code>/rpg profile</code><span data-i18n="c_profile">hero stats, gear and buffs</span></li>
-        <li><code>/rpg dungeon</code><span data-i18n="c_dungeon">dungeon run, floors 1–10</span></li>
-        <li><code>/rpg fight</code><span data-i18n="c_fight">PvP duel with a player</span></li>
-        <li><code>/rpg equip</code><span data-i18n="c_equip">equip an item</span></li>
+      <div class="cmd-card wide" data-group="rpg"><h3>⚔️ RPG</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg hub"><code>/rpg hub</code></button><span data-i18n="c_hub">central RPG dashboard &amp; quick actions</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg profile"><code>/rpg profile</code></button><span data-i18n="c_profile">hero stats, gear, buffs &amp; starter kit</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg class"><code>/rpg class</code></button><span data-i18n="c_class">4 class trees with 3-tier evolution &amp; Ults</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg dungeon"><code>/rpg dungeon</code></button><span data-i18n="c_dungeon">10-floor animated dungeons (15 Free / 22 VIP daily, 7 random events)</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg expedition start"><code>/rpg expedition</code></button><span data-i18n="c_exp">offline auto-expeditions (30m–12h)</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg forge"><code>/rpg forge</code></button><span data-i18n="c_forge">upgrade gear +1..+10 without item breakage</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg pet"><code>/rpg pet</code></button><span data-i18n="c_pet">8 pet species, feeding &amp; companion bonuses</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg boss"><code>/rpg boss</code></button><span data-i18n="c_boss">weekly server World Boss encounter</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg fight"><code>/rpg fight</code></button><span data-i18n="c_fight">fair-play PvP duel (±5 lvl, 5,000g/duel &amp; 15,000g/day caps)</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/rpg equip"><code>/rpg equip</code></button><span data-i18n="c_equip">equip weapons, armor &amp; amulets</span></li>
       </ul></div>
-      <div class="card"><h3 data-i18n="g_eco">💰 Economy</h3><ul>
-        <li><code>/economy daily</code><span data-i18n="c_daily">daily reward</span></li>
-        <li><code>/economy shop</code><span data-i18n="c_shop">shop: potions, weapons, armor, amulets</span></li>
-        <li><code>/economy spin</code><span data-i18n="c_spin">daily roulette</span></li>
-        <li><code>/economy gamble</code><span data-i18n="c_gamble">gold mini-game</span></li>
-        <li><code>/economy trade</code><span data-i18n="c_trade">trade with a player</span></li>
+
+      <div class="cmd-card hidden" data-group="ai"><h3 data-i18n="g_ai">✨ Neon AI</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="@DeltaVerse "><code>@DeltaVerse</code></button><code>Reply</code><span data-i18n="c_aichat">live chat with image &amp; Embed understanding</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/neon play"><code>/neon play</code></button><span data-i18n="c_aiplay">4 AI mini-games: Quiz, 3 Hints, Mini-Adventure, Neon Court</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/neon tldr"><code>/neon tldr</code></button><span data-i18n="c_aitldr">quick recap of the last 10–80 channel messages</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/neon memory view"><code>/neon memory</code></button><span data-i18n="c_aimem">view or clear up to 5 saved AI memory facts</span></li>
       </ul></div>
-      <div class="card"><h3 data-i18n="g_soc">💍 Social</h3><ul>
-        <li><code>/marry</code><code>/marriage</code><code>/divorce</code><span data-i18n="c_marry">marriage: +5% XP &amp; gold</span></li>
-        <li><code>/action</code><span data-i18n="c_action">anime GIFs: hug, pat, kiss and more</span></li>
-        <li><code>/image</code><span data-i18n="c_image">safe image search</span></li>
+
+      <div class="cmd-card hidden" data-group="eco"><h3 data-i18n="g_eco">💰 Economy</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/economy daily"><code>/economy daily</code></button><span data-i18n="c_daily">daily reward &amp; streak bonus (up to +60%)</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/economy shop"><code>/economy shop</code></button><span data-i18n="c_shop">private shop: potions, weapons, armor, amulets</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/economy spin"><code>/economy spin</code></button><span data-i18n="c_spin">daily roulette with rare drops &amp; VIP voucher chance</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/economy gamble"><code>/economy gamble</code></button><span data-i18n="c_gamble">gold dice mini-game</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/economy trade"><code>/economy trade</code></button><span data-i18n="c_trade">safe player trade with lock confirmation</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/economy redeem"><code>/economy redeem</code></button><span data-i18n="c_redeem">redeem promo codes</span></li>
       </ul></div>
-      <div class="card"><h3 data-i18n="g_info">🏆 Info</h3><ul>
-        <li><code>/info leaderboard</code><span data-i18n="c_lb">server, global and server rankings</span></li>
-        <li><code>/info language</code><span data-i18n="c_lang">language: EN, RU, UA, FR, ES</span></li>
+
+      <div class="cmd-card hidden" data-group="soc"><h3 data-i18n="g_soc">💍 Social</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/marry"><code>/marry</code></button><button type="button" class="cmd-copy" data-copy="/marriage"><code>/marriage</code></button><button type="button" class="cmd-copy" data-copy="/divorce"><code>/divorce</code></button><span data-i18n="c_marry">marriage: +5% XP &amp; gold + Love Points card</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/action"><code>/action</code></button><span data-i18n="c_action">15 anime RP GIFs: hug, pat, kiss and more</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/image"><code>/image</code></button><span data-i18n="c_image">safe SFW image search with pagination</span></li>
       </ul></div>
-      <div class="card"><h3 data-i18n="g_mod">🛡️ Moderation (admins)</h3><ul>
-        <li><code>/mod setup</code><span data-i18n="c_modsetup">anti-raid, anti-spam, anti-link</span></li>
-        <li><code>/mod kick</code><code>/mod ban</code><code>/mod timeout</code><code>/mod clear</code><span data-i18n="c_modtools">moderator tools</span></li>
+
+      <div class="cmd-card hidden" data-group="info"><h3 data-i18n="g_info">🏆 Info</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/info leaderboard"><code>/info leaderboard</code></button><span data-i18n="c_lb">Server Wars weekly seasons (+5% XP &amp; Gold), 6 rankings</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/info language"><code>/info language</code></button><span data-i18n="c_lang">language: EN, RU, UA, FR, ES</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/help"><code>/help</code></button><span data-i18n="c_help">interactive Help Center</span></li>
       </ul></div>
-      <div class="card"><h3 data-i18n="g_srv">🤝 Server tools</h3><ul>
-        <li><code>/admin setup-tickets</code><span data-i18n="c_tickets">ticket panel with categories</span></li>
-        <li><code>/admin embed</code><span data-i18n="c_embed">embed builder</span></li>
-        <li><code>/partner setup</code><code>/partner post</code><code>/partner stats</code><span data-i18n="c_partner">server partnerships</span></li>
+
+      <div class="cmd-card hidden" data-group="mod"><h3 data-i18n="g_mod">🛡️ Moderation (admins)</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/mod setup"><code>/mod setup</code></button><span data-i18n="c_modsetup">optional anti-raid, anti-spam, anti-link (off by default)</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/mod kick"><code>/mod kick</code></button><button type="button" class="cmd-copy" data-copy="/mod ban"><code>/mod ban</code></button><button type="button" class="cmd-copy" data-copy="/mod timeout"><code>/mod timeout</code></button><button type="button" class="cmd-copy" data-copy="/mod clear"><code>/mod clear</code></button><span data-i18n="c_modtools">moderator tools</span></li>
+      </ul></div>
+
+      <div class="cmd-card hidden" data-group="srv"><h3 data-i18n="g_srv">🤝 Server tools</h3><ul>
+        <li><button type="button" class="cmd-copy" data-copy="/admin setup-tickets"><code>/admin setup-tickets</code></button><span data-i18n="c_tickets">private ticket threads with categories</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/admin embed"><code>/admin embed</code></button><span data-i18n="c_embed">custom embed builder</span></li>
+        <li><button type="button" class="cmd-copy" data-copy="/partner setup"><code>/partner setup</code></button><button type="button" class="cmd-copy" data-copy="/partner post"><code>/partner post</code></button><button type="button" class="cmd-copy" data-copy="/partner stats"><code>/partner stats</code></button><span data-i18n="c_partner">server partnerships with anti-duplicate check</span></li>
       </ul></div>
     </section>
 
-    <div class="notice" data-i18n="notice">✨ <strong>Actively Developed &amp; Community-Driven:</strong> Enjoying DeltaVerse? Leave a review or vote on <a href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer" style="color:var(--pink)">BotBoard.gg</a> and share feedback on our Support Server!</div>
+    <h2 class="section" id="faq" data-i18n="faq_t">Frequently asked questions</h2>
+    <p class="lead" data-i18n="faq_s">Quick answers for server owners and players.</p>
+    <section class="faq">
+      <details>
+        <summary data-i18n="q1">Does DeltaVerse require Administrator or Manage Roles?</summary>
+        <p data-i18n="a1">No. DeltaVerse is a Verified Discord App that requests only minimal permissions — no <code>Administrator</code> and no <code>Manage Roles</code>.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Will the bot spam server channels right after joining?</summary>
+        <p data-i18n="a2">Never. On join, DeltaVerse sends only a single polite DM onboarding guide to the user who invited it and stays quiet in your channels.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Does Neon AI read or log all chat messages?</summary>
+        <p data-i18n="a3">No. Regular messages are never logged or stored. Content is sent transiently to the Google Gemini API only when you explicitly ping/reply to the bot, message a dedicated AI channel, or run <code>/neon play</code> or <code>/neon tldr</code>. Saved memory facts (up to 5) can be wiped anytime with <code>/neon memory clear</code>.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">Is DeltaVerse Pay-to-Win?</summary>
+        <p data-i18n="a4">No. PvP enforces <code>±5</code> level protection and daily loot caps, gear never breaks in <code>/rpg forge</code>, and VIP vouchers can even drop for free in <code>/economy spin</code>.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">Which languages are supported?</summary>
+        <p data-i18n="a5">DeltaVerse is natively translated into 5 languages: English (EN), Russian (RU), Ukrainian (UA), French (FR), and Spanish (ES). You can switch anytime via <code>/info language</code>, and Neon AI automatically replies in the language you write.</p>
+      </details>
+    </section>
+
+    <section class="support-box">
+      <h2 data-i18n="sup_box_t">Ready to bring DeltaVerse to your server?</h2>
+      <p data-i18n="sup_box_p">Add the bot in two clicks, test every command on our official community server, or support hosting &amp; development with optional VIP perks on Ko-fi.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://discord.com/oauth2/authorize?client_id=1099036316882186341&permissions=274878254080&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener noreferrer" data-i18n="inv2">➕ Invite DeltaVerse</a>
+        <a class="btn btn-secondary" href="https://discord.gg/AzfDFtXzen" target="_blank" rel="noopener noreferrer" data-i18n="sup2">💬 Support Server</a>
+        <a class="btn btn-gold" href="https://ko-fi.com/a_delta_f" target="_blank" rel="noopener noreferrer" data-i18n="vip">✨ VIP on Ko-fi</a>
+      </div>
+    </section>
 
     <footer>
       <a href="terms.html">Terms of Service</a>
       <a href="privacy.html">Privacy Policy</a>
-      <a href="https://www.botboard.gg/bots/deltaverse" target="_blank" rel="noopener noreferrer">BotBoard.gg</a>
-      <a href="https://top.gg/bot/1099036316882186341" target="_blank" rel="noopener noreferrer">Top.gg</a>
+      <a href="https://discord.gg/AzfDFtXzen" target="_blank" rel="noopener noreferrer" data-i18n="ft_sup">Support Server</a>
+      <a href="https://ko-fi.com/a_delta_f" target="_blank" rel="noopener noreferrer">Ko-fi</a>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
     <button type="button" class="x" aria-label="Close">×</button>
@@ -171,104 +1019,335 @@
 
   <script>
     (function () {
+      var COPY_LABEL = {
+        en: "Copied: ",
+        ru: "Скопировано: ",
+        uk: "Скопійовано: ",
+        fr: "Copié : ",
+        es: "Copiado: "
+      };
       var T = {
         ru: {
-          bv: "✓ Проверен Discord", bd: "🚀 Активно развивается",
-          bc: "⚡ 37 команд · 6 категорий", bp: "🔒 Минимум прав (без Admin)",
-          sub: "RPG прямо в чате Discord: данжи на 10 этажей, честные PvP-дуэли, экономика и торговля — 37 слэш-команд на 5 языках. Плюс опциональные антирейд и тикеты с минимальными правами: сообщения не логируются и не сохраняются.",
-          inv: "➕ Добавить бота", bb: "⭐ Отзыв / голос на BotBoard", sup: "💬 Сервер поддержки", vip: "🌸 VIP на Ko-fi",
-          how: "Как это выглядит", how_s: "Команд немного, остальное делается кнопками прямо в сообщении. Нажмите на скриншот, чтобы увеличить.",
-          cap_d: "<b>Данжи.</b> Бой по ходам: атака, магия, защита, зелья. Победа даёт опыт, золото и дроп.",
-          cap_p: "<b>Профиль героя.</b> Уровень, характеристики STR / AGI / INT / LUK и экипировка. Прокачка в один клик.",
-          cap_s: "<b>Ежедневная рулетка.</b> Золото, редкое снаряжение или легендарные предметы каждый день.",
-          d_t: "⚔️ Данжи из 3 комнат", d_p: "10 этажей с растущей сложностью (<code>/rpg dungeon</code>), зелья в бою и легендарная экипировка. После каждого забега восстанавливается полное HP, а выносливость (12/12 бесплатно, 15/15 с VIP, +1 каждый час) и тир усталости сохраняют честный баланс.",
-          f_t: "🔥 Пошаговые PvP-дуэли", f_p: "Вызывай игроков на бой (<code>/rpg fight</code>): атака, магия, защита и зелья. Действует честная защита: добыча 10% золота с потолком 2 500g, защита от разницы уровней (&gt;5 уровней) и дневной лимит на пару игроков.",
-          e_t: "🪙 Экономика игроков", e_p: "Приватные меню магазина (<code>/economy shop</code>) и инвентаря не засоряют чат. Ежедневные награды, рулетка с редкими призами, казино и безопасный обмен между игроками.",
-          v_t: "🛡️ Приватность и инструменты", v_p: "Сообщения никогда не логируются и не сохраняются — контент проверяется только в памяти, если админ сам включит Анти-инвайт или Анти-ссылки в <code>/mod setup</code>. Минимальные OAuth-права (без <code>Administrator</code>); антирейд, антиспам, тикеты и эмбеды выключены по умолчанию.",
-          cmd: "Команды", cmd_s: "37 публичных слэш-команд в 6 категориях на 5 языках (EN, RU, UA, FR, ES). Начните с /rpg profile и /rpg dungeon.",
+          nav_start: "Старт", nav_show: "Возможности", nav_cmds: "Команды", nav_faq: "FAQ",
+          bv: "✓ Проверен Discord", bp: "🔒 Без Admin и Manage Roles", bc: "⚡ 52 команды · 5 языков",
+          h1: "Аниме-RPG, ИИ-компаньон Неон и экономика для Discord",
+          sub: "4 ветки классов, анимированные данжи на 10 этажей, кузница без поломки, питомцы, Войны Серверов и мини-игры с ИИ Неон — без спама в каналах и с выключенным автомодом. Старт за 10 секунд через <code>/rpg hub</code>.",
+          inv: "➕ Добавить бота", sup: "💬 Попробовать на сервере",
+          inv2: "➕ Добавить бота", sup2: "💬 Сервер поддержки",
+          st_1: "Публичных слэш-команд", st_2: "Нативных языка", st_3: "Ветки классов (3 уровня)", st_4: "Спама при входе и прав Admin",
+          start_t: "Запуск за 30 секунд", start_s: "Без сложной настройки, без мусора в чате и без опасных прав.",
+          s1_t: "Добавьте безопасно", s1_p: "Без <code>Administrator</code> и <code>Manage Roles</code>. Бот отправляет только одно вежливое ЛС пригласившему — ноль спама в каналах.",
+          s2_t: "Напишите /rpg hub или @DeltaVerse", s2_p: "Выберите класс, отправьтесь в 10-этажный данж или запустите чат и мини-игры <code>/neon play</code> за секунды.",
+          s3_t: "Играйте соло или объедините сервер", s3_p: "Запускайте офлайн-экспедиции, бейте Мирового Босса и выигрывайте Войны Серверов ради <strong>+5% XP и золота</strong>.",
+          show_t: "Что внутри DeltaVerse", show_s: "Выберите раздел, чтобы увидеть ключевые механики и то, как бот выглядит прямо в Discord.",
+          tab_rpg: "⚔️ RPG и Классы", tab_ai: "✨ ИИ Неон", tab_pvp: "🔥 PvP и Войны Серверов", tab_eco: "🪙 Экономика и Социал", tab_adm: "🛡️ Для админов",
+          p1_h: "Глубокая RPG в чате — без поломки предметов",
+          p1_1: "<strong>4 ветки классов + Ульты (<code>/rpg class</code>):</strong> 3 уровня эволюции (<em>Ronin→Samurai→Kensei</em>, <em>Apprentice→Battlemage→Archmage</em>, <em>Rogue→Assassin→Shadow Phantom</em>, <em>Squire→Paladin→Sakura Templar</em>) с пассивками и шкалой Ульты <code>0–100%</code>.",
+          p1_2: "<strong>Анимированные данжи на 10 этажей (<code>/rpg dungeon</code>):</strong> 10 биомов, 7 случайных событий на развилках и честный дневной бюджет (<code>15 Free</code> / <code>22 VIP</code>, сброс <code>00:00 UTC</code>).",
+          p1_3: "<strong>Кузница без поломки и офлайн-экспедиции:</strong> заточка до <code>+10</code> в <code>/rpg forge</code> (<code>+1..+3</code> 100% безопасно, без поломки и отката), экспедиции на <code>30м–12ч</code> (<code>/rpg expedition</code>) и <code>8</code> видов питомцев (<code>/rpg pet</code>).",
+          dc_used_rpg: "использовал(а)", mk1_t: "⚔️ Этаж 7 · Кибер-святилище — Босс",
+          mk1_b: "Класс: <b>Kensei</b> (Тир 3) · Кузница: <code>+4 Без поломки</code> · Питомец: Кицунэ<br/>Ульта: <b>100% ГОТОВА</b> · Лимит дня: <code>14 / 15</code>",
+          mk1_f1k: "Экспедиция", mk1_f1v: "4ч Авто-забег · Готово", mk1_f2k: "Развилка", mk1_f2v: "Алхимик · +30% Дроп",
+          mk1_b1: "⚔️ Атака", mk1_b2: "⚡ Ульта 100%", mk1_b3: "🧪 Зелье",
+          p2_h: "ИИ-компаньон Неон и мини-игры в чате",
+          p2_1: "<strong>Живое общение и зрение:</strong> отвечайте через <code>@DeltaVerse</code>, Reply или в выделенном канале ИИ. Понимает до 2 картинок, Embed'ы и сама подстраивается под ваш язык.",
+          p2_2: "<strong>4 ИИ мини-игры (<code>/neon play</code>):</strong> 🎯 <b>Квиз</b> (5 вопросов на любую тему), 🔍 <b>3 подсказки</b>, 🗺️ <b>Мини-приключение</b> и ⚖️ <b>Суд Неон</b> (1v1 дебаты с вердиктом ИИ) прямо в чате.",
+          p2_3: "<strong>Память и быстрый TL;DR:</strong> сохраняет до <code>5</code> кратких фактов в <code>/neon memory</code> (можно посмотреть и стереть) и делает выжимку последних <code>10–80</code> сообщений через <code>/neon tldr</code> без логирования чата.",
+          dc_used_ai: "использовал(а)", mk2_say: "Выбирай игру для канала! Или просто ответь мне с мемом или скриншотом.",
+          mk2_t: "✨ ИИ-аркада Неон — прямо в чате", mk2_b: "Память: <code>2 / 5 фактов</code> · <code>/neon tldr</code> готов (10–80 сообщ.)",
+          mk2_b1: "🎯 Квиз", mk2_b2: "🔍 3 подсказки", mk2_b3: "🗺️ Мини-приключение", mk2_b4: "⚖️ Суд Неон",
+          p3_h: "Честный PvP, Мировой Босс и Войны Серверов",
+          p3_1: "<strong>Тактический PvP (<code>/rpg fight</code>):</strong> пошаговые дуэли с Ультами, защитой <code>±5</code> уровней и капами лута (<code>5 000g/дуэль</code>, <code>15 000g/день</code>, макс. 3 лут-дуэли/24ч на пару).",
+          p3_2: "<strong>Еженедельный Мировой Босс (<code>/rpg boss</code>):</strong> 4 ротируемых босса, <code>3</code> удара в день (<code>4</code> с VIP) + пассивный урон от данжей и серверный рейтинг урона.",
+          p3_3: "<strong>Войны Серверов (<code>/info leaderboard</code>):</strong> еженедельные сезоны (Пн–Вс UTC) с фильтром твинков (&lt;24ч). Победивший сервер получает <strong>+5% XP и золота</strong> и титул <em>Season Champion</em>.",
+          dc_used_pvp: "использовал(а)", mk3_t: "🏆 Войны Серверов и Мировой Босс",
+          mk3_b: "#1 <b>Astral Guild</b> — 14 820 очков (Бафф: <code>+5% XP &amp; Gold</code>)<br/>Мировой Босс: <b>Левиафан Бездны</b> · HP 28%",
+          mk3_f1k: "Честный PvP", mk3_f1v: "±5 ур. · кап 5k/дуэль", mk3_f2k: "Цикл сезона", mk3_f2v: "Еженедельно Пн–Вс UTC",
+          mk3_b1: "🔥 Вызвать на дуэль", mk3_b2: "🐉 Ударить Босса (3/3)",
+          p4_h: "Анти-P2W экономика, безопасный трейд и социал",
+          p4_1: "<strong>Серии наград и рулетка:</strong> <code>/economy daily</code> даёт до <code>+60%</code> к серии + бонус на 7-й день. В <code>/economy spin</code> (<code>1x Free</code> / <code>2x VIP</code>) можно выбить <strong>бесплатный VIP-ваучер</strong>!",
+          p4_2: "<strong>Чистый чат и безопасный обмен:</strong> приватный <code>/economy shop</code> (20 товаров) не засоряет каналы, а <code>/economy trade</code> защищён двойной блокировкой сделки.",
+          p4_3: "<strong>Браки и аниме-реакции:</strong> <code>/marry</code> даёт <strong>+5% XP и золота</strong> и карточку <code>/marriage</code>, плюс 15 аниме-GIF <code>/action</code> и безопасный поиск <code>/image</code>.",
+          dc_used_eco: "использовал(а)", mk4_t: "🎡 Ежедневная рулетка — Редкий дроп!",
+          mk4_b: "Награда: <b>VIP-ваучер (7 дней)</b> + <code>1 250g</code><br/>Серия входов: <b>День 7</b> (+60% + Зелье)",
+          mk4_b1: "🤝 Безопасный трейд", mk4_b2: "💍 Брак +5%",
+          p5_h: "Создан для владельцев серверов — без лишнего шума",
+          p5_1: "<strong>Минимальные права:</strong> верифицированный Discord-бот без <code>Administrator</code> и <code>Manage Roles</code>. Сам ставит язык сервера и пишет вежливое ЛС только пригласившему.",
+          p5_2: "<strong>Опциональный автомод (<code>/mod setup</code>):</strong> антирейд, антиспам и антиссылки <strong>выключены по умолчанию</strong>. Обычные сообщения никогда не логируются и не сохраняются.",
+          p5_3: "<strong>Инструменты сообщества:</strong> приватные тикет-ветки (<code>/admin setup-tickets</code>), конструктор Embed (<code>/admin embed</code>) и партнёрства с антидублем (<code>/partner</code>).",
+          dc_used_adm: "использовал(а)", mk5_t: "🛡️ Безопасность и панель админа",
+          mk5_b: "OAuth-права: <code>Минимум (без Admin)</code><br/>Автомод: <b>ВЫКЛ по умолчанию</b> · Логи чата: <b>Не хранятся</b>",
+          mk5_f1k: "Тикеты", mk5_f1v: "Приватные ветки готовы", mk5_f2k: "Партнёрства", mk5_f2v: "Антидубль + Статистика",
+          mk5_b1: "🎫 Настроить тикеты", mk5_b2: "⚙️ Включить антирейд",
+          how: "Реальные скриншоты из Discord", how_s: "Большинство действий делается кнопками прямо в сообщении. Нажмите на скриншот, чтобы увеличить.",
+          cap_hub: "<b>RPG Хаб (<code>/rpg hub</code>).</b> Класс, питомец, лимит данжей, экспедиции, Мировой Босс и 13 кнопок в одном меню.",
+          cap_nplay: "<b>Мини-игры Неон (<code>/neon play</code>).</b> Квиз, 3 подсказки, Мини-приключение и Суд Неон прямо в чате.",
+          cap_forge: "<b>Кузница (<code>/rpg forge</code>).</b> Заточка <code>+1..+3</code> 100% безопасна — вещи никогда не ломаются и не теряют уровень.",
+          cap_nchat: "<b>Чат с ИИ Неон (<code>@DeltaVerse</code>).</b> Живое общение по пингу или Reply с пониманием картинок и Embed'ов.",
+          cap_d: "<b>Данжи (<code>/rpg dungeon</code>).</b> Анимированный бой по ходам: атака, магия, защита, зелья и 7 случайных событий.",
+          cap_ach: "<b>Достижения и титулы (<code>/rpg achievements</code>).</b> Выполняйте 10 RPG-вех, забирайте золото и экипируйте титулы.",
+          cmd: "Каталог команд", cmd_s: "52 публичные слэш-команды в 7 категориях на 5 нативных языках (EN, RU, UA, FR, ES). Нажмите на команду, чтобы скопировать.",
+          cf_rpg: "⚔️ RPG", cf_ai: "✨ ИИ Неон", cf_eco: "💰 Экономика", cf_soc: "💍 Социал", cf_info: "🏆 Инфо", cf_mod: "🛡️ Мод", cf_srv: "🤝 Сервер", cf_all: "Все (7)",
+          c_hub: "единый дашборд RPG и быстрые действия", c_profile: "профиль героя, характеристики, баффы и старт-набор", c_class: "4 ветки классов с 3 уровнями эволюции и Ультами", c_dungeon: "10-этажные анимированные данжи (15 Free / 22 VIP в день, 7 событий)", c_exp: "офлайн авто-экспедиции (30м–12ч)", c_forge: "улучшение экипировки +1..+10 без поломки", c_pet: "8 видов питомцев, кормление и бонусы", c_boss: "еженедельный серверный Мировой Босс", c_fight: "честная PvP-дуэль (±5 ур., кап 5 000g/дуэль и 15 000g/день)", c_equip: "надеть оружие, броню и амулеты",
+          g_ai: "✨ ИИ-компаньон Неон", c_aichat: "живое общение с пониманием картинок и Embed'ов", c_aiplay: "4 ИИ мини-игры: Квиз, 3 подсказки, Мини-приключение, Суд Неон", c_aitldr: "краткая выжимка последних 10–80 сообщений канала", c_aimem: "просмотр и очистка до 5 фактов долгой памяти",
           g_eco: "💰 Экономика", g_soc: "💍 Социальное", g_info: "🏆 Информация", g_mod: "🛡️ Модерация (для админов)", g_srv: "🤝 Инструменты сервера",
-          c_profile: "профиль героя, характеристики, баффы", c_dungeon: "данж, этажи 1–10", c_fight: "PvP-дуэль с игроком", c_equip: "надеть предмет",
-          c_daily: "ежедневная награда", c_shop: "магазин: зелья, оружие, броня, амулеты", c_spin: "ежедневная рулетка", c_gamble: "мини-игра на золото", c_trade: "обмен с игроком",
-          c_marry: "браки: +5% опыта и золота", c_action: "аниме-GIF: hug, pat, kiss и другие", c_image: "безопасный поиск картинок",
-          c_lb: "топ сервера, глобальный топ и топ серверов", c_lang: "язык: EN, RU, UA, FR, ES",
-          c_modsetup: "антирейд, антиспам, антиссылки", c_modtools: "инструменты модератора",
-          c_tickets: "панель тикетов с категориями", c_embed: "конструктор эмбедов", c_partner: "партнёрства между серверами",
-          notice: "✨ <strong>Активная разработка:</strong> нравится DeltaVerse? Оставьте отзыв или голос на <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> и делитесь идеями на сервере поддержки!"
+          c_daily: "ежедневная награда и серия (до +60%)", c_shop: "приватный магазин: зелья, оружие, броня, амулеты", c_spin: "ежедневная рулетка с редким дропом и шансом VIP-ваучера", c_gamble: "мини-игра в кости на золото", c_trade: "безопасный обмен с двойной блокировкой", c_redeem: "активация промокодов",
+          c_marry: "браки: +5% XP и золота + карточка Love Points", c_action: "15 аниме-GIF: hug, pat, kiss и другие", c_image: "безопасный SFW-поиск картинок с пагинацией",
+          c_lb: "Войны Серверов (+5% XP & Gold) и 6 рейтингов", c_lang: "язык: EN, RU, UA, FR, ES", c_help: "интерактивный Help Center",
+          c_modsetup: "опциональный антирейд, антиспам, антиссылки (выкл по умолчанию)", c_modtools: "инструменты модератора",
+          c_tickets: "приватные тикет-ветки с категориями", c_embed: "конструктор эмбедов", c_partner: "партнёрства между серверами с антидублем",
+          faq_t: "Частые вопросы", faq_s: "Короткие ответы для владельцев серверов и игроков.",
+          q1: "Нужны ли DeltaVerse права Administrator или Manage Roles?", a1: "Нет. DeltaVerse — верифицированный Discord-бот с минимальными правами: без <code>Administrator</code> и без <code>Manage Roles</code>.",
+          q2: "Будет ли бот спамить в каналы сразу после добавления?", a2: "Никогда. При добавлении бот отправляет только одно вежливое ЛС с гайдом тому, кто его пригласил, и не шумит в каналах.",
+          q3: "Читает ли ИИ Неон или сохраняет все сообщения в чате?", a3: "Нет. Обычные сообщения не логируются и не хранятся. Контент временно отправляется в Google Gemini API только при явном пинге/Reply боту, в выделенном ИИ-канале или по командам <code>/neon play</code> и <code>/neon tldr</code>. Сохранённые факты (до 5) можно стереть командой <code>/neon memory clear</code>.",
+          q4: "Есть ли в DeltaVerse Pay-to-Win?", a4: "Нет. В PvP действует защита <code>±5</code> уровней и дневные капы лута, предметы в <code>/rpg forge</code> никогда не ломаются, а VIP-ваучер можно бесплатно выбить в <code>/economy spin</code>.",
+          q5: "Какие языки поддерживает бот?", a5: "DeltaVerse нативно переведён на 5 языков: английский (EN), русский (RU), украинский (UA), французский (FR) и испанский (ES). Язык меняется через <code>/info language</code>, а ИИ Неон автоматически отвечает на языке вашего сообщения.",
+          sup_box_t: "Готовы добавить DeltaVerse на свой сервер?", sup_box_p: "Пригласите бота в два клика, протестируйте любую команду на нашем официальном сервере или поддержите хостинг и развитие на Ko-fi с бонусами VIP.",
+          vip: "✨ VIP на Ko-fi", ft_sup: "Сервер поддержки"
         },
         uk: {
-          bv: "✓ Перевірено Discord", bd: "🚀 Активно розвивається",
-          bc: "⚡ 37 команд · 6 категорій", bp: "🔒 Мінімум прав (без Admin)",
-          sub: "RPG прямо в чаті Discord: данжі на 10 поверхів, чесні PvP-дуелі, економіка й торгівля — 37 слеш-команд 5 мовами. Плюс опційні антирейд і тікети з мінімальними правами: повідомлення не логуються і не зберігаються.",
-          inv: "➕ Додати бота", bb: "⭐ Відгук / голос на BotBoard", sup: "💬 Сервер підтримки", vip: "🌸 VIP на Ko-fi",
-          how: "Як це виглядає", how_s: "Команд небагато, решта робиться кнопками просто в повідомленні. Натисніть на скриншот, щоб збільшити.",
-          cap_d: "<b>Данжі.</b> Бій по ходах: атака, магія, захист, зілля. Перемога дає досвід, золото та дроп.",
-          cap_p: "<b>Профіль героя.</b> Рівень, характеристики STR / AGI / INT / LUK і екіпірування. Прокачування одним кліком.",
-          cap_s: "<b>Щоденна рулетка.</b> Золото, рідкісне спорядження або легендарні предмети щодня.",
-          d_t: "⚔️ Данжі з 3 кімнат", d_p: "10 поверхів зі зростаючою складністю (<code>/rpg dungeon</code>), зілля під час забігу та легендарне спорядження. Після кожного забігу відновлюється повне HP, а витривалість (12/12 безкоштовно, 15/15 з VIP, +1 щогодини) і режим втоми підтримують чесний баланс.",
-          f_t: "🔥 Покрокові PvP-дуелі", f_p: "Викликай гравців на бій (<code>/rpg fight</code>): атака, магія, захист і зілля. Діють правила чесної гри: здобич 10% золота з лімітом 2 500g, захист від різниці рівнів (&gt;5 рівнів) і денний ліміт на пару гравців.",
-          e_t: "🪙 Економіка гравців", e_p: "Приватні меню магазину (<code>/economy shop</code>) та інвентарю не засмічують чат. Щоденні нагороди, рулетка з рідкісними призами, казино й безпечний обмін між гравцями.",
-          v_t: "🛡️ Приватність та інструменти", v_p: "Повідомлення ніколи не логуються і не зберігаються — контент перевіряється лише в пам'яті, якщо адмін сам увімкне Анти-інвайт або Анти-посилання в <code>/mod setup</code>. Мінімальні OAuth-права (без <code>Administrator</code>); антирейд, антиспам, тікети й ембеди вимкнені за замовчуванням.",
-          cmd: "Команди", cmd_s: "37 публічних слеш-команд у 6 категоріях 5 мовами (EN, RU, UA, FR, ES). Почніть із /rpg profile та /rpg dungeon.",
+          nav_start: "Старт", nav_show: "Можливості", nav_cmds: "Команди", nav_faq: "FAQ",
+          bv: "✓ Перевірено Discord", bp: "🔒 Без Admin і Manage Roles", bc: "⚡ 52 команди · 5 мов",
+          h1: "Аніме-RPG, ІІ-компаньйон Неон та економіка для Discord",
+          sub: "4 гілки класів, анімовані данжі на 10 поверхів, кузня без поломки, улюбленці, Війни Серверів та міні-ігри з ІІ Неон — без спаму в каналах і з вимкненим автомодом. Старт за 10 секунд через <code>/rpg hub</code>.",
+          inv: "➕ Додати бота", sup: "💬 Спробувати на сервері",
+          inv2: "➕ Додати бота", sup2: "💬 Сервер підтримки",
+          st_1: "Публічних слеш-команд", st_2: "Нативних мови", st_3: "Гілки класів (3 рівні)", st_4: "Спаму при вході й прав Admin",
+          start_t: "Запуск за 30 секунд", start_s: "Без складного налаштування, без сміття в чаті й без небезпечних прав.",
+          s1_t: "Додайте безпечно", s1_p: "Без <code>Administrator</code> і <code>Manage Roles</code>. Бот надсилає лише одне ввічливе ПП запрошувачу — нуль спаму в каналах.",
+          s2_t: "Напишіть /rpg hub або @DeltaVerse", s2_p: "Оберіть клас, вирушайте в 10-поверховий данж або запустіть чат і міні-ігри <code>/neon play</code> за секунди.",
+          s3_t: "Грайте соло або об'єднайте сервер", s3_p: "Запускайте офлайн-експедиції, бийте Світового Боса та перемагайте у Війнах Серверів заради <strong>+5% XP і золота</strong>.",
+          show_t: "Що всередині DeltaVerse", show_s: "Оберіть розділ, щоб побачити ключові механіки та вигляд бота просто в Discord.",
+          tab_rpg: "⚔️ RPG і Класи", tab_ai: "✨ ІІ Неон", tab_pvp: "🔥 PvP і Війни Серверів", tab_eco: "🪙 Економіка і Соціал", tab_adm: "🛡️ Для адмінів",
+          p1_h: "Глибока RPG у чаті — без поломки предметів",
+          p1_1: "<strong>4 гілки класів + Ульти (<code>/rpg class</code>):</strong> 3 рівні еволюції (<em>Ronin→Samurai→Kensei</em>, <em>Apprentice→Battlemage→Archmage</em>, <em>Rogue→Assassin→Shadow Phantom</em>, <em>Squire→Paladin→Sakura Templar</em>) із пасивками та шкалою Ульти <code>0–100%</code>.",
+          p1_2: "<strong>Анімовані данжі на 10 поверхів (<code>/rpg dungeon</code>):</strong> 10 біомів, 7 випадкових подій на роздоріжжях і чесний денний бюджет (<code>15 Free</code> / <code>22 VIP</code>, скидання <code>00:00 UTC</code>).",
+          p1_3: "<strong>Кузня без поломки й офлайн-експедиції:</strong> заточка до <code>+10</code> у <code>/rpg forge</code> (<code>+1..+3</code> 100% безпечно, без поломки та відкату), експедиції на <code>30хв–12год</code> (<code>/rpg expedition</code>) і <code>8</code> видів улюбленців (<code>/rpg pet</code>).",
+          dc_used_rpg: "використав(ла)", mk1_t: "⚔️ Поверх 7 · Кібер-святилище — Бос",
+          mk1_b: "Клас: <b>Kensei</b> (Тір 3) · Кузня: <code>+4 Без поломки</code> · Улюбленець: Кіцуне<br/>Ульта: <b>100% ГОТОВА</b> · Ліміт дня: <code>14 / 15</code>",
+          mk1_f1k: "Експедиція", mk1_f1v: "4год Авто-забіг · Готово", mk1_f2k: "Роздоріжжя", mk1_f2v: "Алхімік · +30% Дроп",
+          mk1_b1: "⚔️ Атака", mk1_b2: "⚡ Ульта 100%", mk1_b3: "🧪 Зілля",
+          p2_h: "ІІ-компаньйон Неон та міні-ігри в чаті",
+          p2_1: "<strong>Живе спілкування і зір:</strong> пишіть через <code>@DeltaVerse</code>, Reply або в окремому ІІ-каналі. Розуміє до 2 картинок, Embed'и й сама підлаштовується під вашу мову.",
+          p2_2: "<strong>4 ІІ міні-ігри (<code>/neon play</code>):</strong> 🎯 <b>Квіз</b> (5 питань на будь-яку тему), 🔍 <b>3 підказки</b>, 🗺️ <b>Міні-пригода</b> і ⚖️ <b>Суд Неон</b> (1v1 дебати з вердиктом ІІ) просто в чаті.",
+          p2_3: "<strong>Пам'ять і швидкий TL;DR:</strong> зберігає до <code>5</code> коротких фактів у <code>/neon memory</code> (можна переглянути й стерти) та робить вижимку останніх <code>10–80</code> повідомлень через <code>/neon tldr</code> без логування чату.",
+          dc_used_ai: "використав(ла)", mk2_say: "Обирай гру для каналу! Або просто відповідай мені з мемом чи скриншотом.",
+          mk2_t: "✨ ІІ-аркада Неон — просто в чаті", mk2_b: "Пам'ять: <code>2 / 5 фактів</code> · <code>/neon tldr</code> готовий (10–80 повід.)",
+          mk2_b1: "🎯 Квіз", mk2_b2: "🔍 3 підказки", mk2_b3: "🗺️ Міні-пригода", mk2_b4: "⚖️ Суд Неон",
+          p3_h: "Чесний PvP, Світовий Бос і Війни Серверів",
+          p3_1: "<strong>Тактичний PvP (<code>/rpg fight</code>):</strong> покрокові дуелі з Ультами, захистом <code>±5</code> рівнів і капами здобичі (<code>5 000g/дуель</code>, <code>15 000g/день</code>, макс. 3 лут-дуелі/24год на пару).",
+          p3_2: "<strong>Щотижневий Світовий Бос (<code>/rpg boss</code>):</strong> 4 ротовані боси, <code>3</code> удари на день (<code>4</code> з VIP) + пасивна шкода від данжів і серверний рейтинг шкоди.",
+          p3_3: "<strong>Війни Серверів (<code>/info leaderboard</code>):</strong> щотижневі сезони (Пн–Нд UTC) з фільтром твінків (&lt;24год). Сервер-переможець отримує <strong>+5% XP і золота</strong> та титул <em>Season Champion</em>.",
+          dc_used_pvp: "використав(ла)", mk3_t: "🏆 Війни Серверів і Світовий Бос",
+          mk3_b: "#1 <b>Astral Guild</b> — 14 820 очок (Баф: <code>+5% XP &amp; Gold</code>)<br/>Світовий Бос: <b>Левіафан Безодні</b> · HP 28%",
+          mk3_f1k: "Чесний PvP", mk3_f1v: "±5 рів. · кап 5k/дуель", mk3_f2k: "Цикл сезону", mk3_f2v: "Щотижня Пн–Нд UTC",
+          mk3_b1: "🔥 Викликати на дуель", mk3_b2: "🐉 Вдарити Боса (3/3)",
+          p4_h: "Анти-P2W економіка, безпечний трейд і соціал",
+          p4_1: "<strong>Серії нагород і рулетка:</strong> <code>/economy daily</code> дає до <code>+60%</code> до серії + бонус на 7-й день. У <code>/economy spin</code> (<code>1x Free</code> / <code>2x VIP</code>) можна вибити <strong>безкоштовний VIP-ваучер</strong>!",
+          p4_2: "<strong>Чистий чат і безпечний обмін:</strong> приватний <code>/economy shop</code> (20 товарів) не засмічує канали, а <code>/economy trade</code> захищено подвійним блокуванням угоди.",
+          p4_3: "<strong>Шлюби та аніме-реакції:</strong> <code>/marry</code> дає <strong>+5% XP і золота</strong> та картку <code>/marriage</code>, плюс 15 аніме-GIF <code>/action</code> і безпечний пошук <code>/image</code>.",
+          dc_used_eco: "використав(ла)", mk4_t: "🎡 Щоденна рулетка — Рідкісний дроп!",
+          mk4_b: "Нагорода: <b>VIP-ваучер (7 днів)</b> + <code>1 250g</code><br/>Серія входів: <b>День 7</b> (+60% + Зілля)",
+          mk4_b1: "🤝 Безпечний трейд", mk4_b2: "💍 Шлюб +5%",
+          p5_h: "Створений для власників серверів — без зайвого шуму",
+          p5_1: "<strong>Мінімальні права:</strong> верифікований Discord-бот без <code>Administrator</code> і <code>Manage Roles</code>. Сам ставить мову сервера та пише ввічливе ПП лише запрошувачу.",
+          p5_2: "<strong>Опційний автомод (<code>/mod setup</code>):</strong> антирейд, антиспам і антипосилання <strong>вимкнені за замовчуванням</strong>. Звичайні повідомлення ніколи не логуються і не зберігаються.",
+          p5_3: "<strong>Інструменти спільноти:</strong> приватні тікет-гілки (<code>/admin setup-tickets</code>), конструктор Embed (<code>/admin embed</code>) і партнерства з антидублем (<code>/partner</code>).",
+          dc_used_adm: "використав(ла)", mk5_t: "🛡️ Безпека й панель адміна",
+          mk5_b: "OAuth-права: <code>Мінімум (без Admin)</code><br/>Автомод: <b>ВИМК за замовч.</b> · Логи чату: <b>Не зберігаються</b>",
+          mk5_f1k: "Тікети", mk5_f1v: "Приватні гілки готові", mk5_f2k: "Партнерства", mk5_f2v: "Антидубль + Статистика",
+          mk5_b1: "🎫 Налаштувати тікети", mk5_b2: "⚙️ Увімкнути антирейд",
+          how: "Реальні скриншоти з Discord", how_s: "Більшість дій виконується кнопками просто в повідомленні. Натисніть на скриншот, щоб збільшити.",
+          cap_hub: "<b>RPG Хаб (<code>/rpg hub</code>).</b> Клас, улюбленець, ліміт данжів, експедиції, Світовий Бос і 13 кнопок в одному меню.",
+          cap_nplay: "<b>Міні-ігри Неон (<code>/neon play</code>).</b> Квіз, 3 підказки, Міні-пригода й Суд Неон просто в чаті.",
+          cap_forge: "<b>Кузня (<code>/rpg forge</code>).</b> Заточка <code>+1..+3</code> 100% безпечна — речі ніколи не ламаються й не втрачають рівень.",
+          cap_nchat: "<b>Чат із ІІ Неон (<code>@DeltaVerse</code>).</b> Живе спілкування по пінгу або Reply з розумінням картинок і Embed'ів.",
+          cap_d: "<b>Данжі (<code>/rpg dungeon</code>).</b> Анімований бій по ходах: атака, магія, захист, зілля та 7 випадкових подій.",
+          cap_ach: "<b>Досягнення та титули (<code>/rpg achievements</code>).</b> Виконуйте 10 RPG-віх, забирайте золото й екіпіруйте титули.",
+          cmd: "Каталог команд", cmd_s: "52 публічні слеш-команди в 7 категоріях 5 нативними мовами (EN, RU, UA, FR, ES). Натисніть на команду, щоб скопіювати.",
+          cf_rpg: "⚔️ RPG", cf_ai: "✨ ІІ Неон", cf_eco: "💰 Економіка", cf_soc: "💍 Соціал", cf_info: "🏆 Інфо", cf_mod: "🛡️ Мод", cf_srv: "🤝 Сервер", cf_all: "Усі (7)",
+          c_hub: "єдиний дашборд RPG і швидкі дії", c_profile: "профіль героя, характеристики, бафи та старт-набір", c_class: "4 гілки класів із 3 рівнями еволюції та Ультами", c_dungeon: "10-поверхові анімовані данжі (15 Free / 22 VIP на день, 7 подій)", c_exp: "офлайн авто-експедиції (30хв–12год)", c_forge: "покращення спорядження +1..+10 без поломки", c_pet: "8 видів улюбленців, годування та бонуси", c_boss: "щотижневий серверний Світовий Бос", c_fight: "чесна PvP-дуель (±5 рів., кап 5 000g/дуель і 15 000g/день)", c_equip: "одягнути зброю, броню та амулети",
+          g_ai: "✨ ІІ-компаньйон Неон", c_aichat: "живе спілкування з розумінням картинок і Embed'ів", c_aiplay: "4 ІІ міні-ігри: Квіз, 3 підказки, Міні-пригода, Суд Неон", c_aitldr: "коротка вижимка останніх 10–80 повідомлень каналу", c_aimem: "перегляд та очищення до 5 фактів довгої пам'яті",
           g_eco: "💰 Економіка", g_soc: "💍 Соціальне", g_info: "🏆 Інформація", g_mod: "🛡️ Модерація (для адмінів)", g_srv: "🤝 Інструменти сервера",
-          c_profile: "профіль героя, характеристики, бафи", c_dungeon: "данж, поверхи 1–10", c_fight: "PvP-дуель із гравцем", c_equip: "одягнути предмет",
-          c_daily: "щоденна нагорода", c_shop: "магазин: зілля, зброя, броня, амулети", c_spin: "щоденна рулетка", c_gamble: "міні-гра на золото", c_trade: "обмін із гравцем",
-          c_marry: "шлюби: +5% досвіду та золота", c_action: "аніме-GIF: hug, pat, kiss та інші", c_image: "безпечний пошук картинок",
-          c_lb: "топ сервера, глобальний топ і топ серверів", c_lang: "мова: EN, RU, UA, FR, ES",
-          c_modsetup: "антирейд, антиспам, антипосилання", c_modtools: "інструменти модератора",
-          c_tickets: "панель тікетів із категоріями", c_embed: "конструктор ембедів", c_partner: "партнерства між серверами",
-          notice: "✨ <strong>Активна розробка:</strong> подобається DeltaVerse? Залиште відгук або голос на <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> та діліться ідеями на сервері підтримки!"
+          c_daily: "щоденна нагорода та серія (до +60%)", c_shop: "приватний магазин: зілля, зброя, броня, амулети", c_spin: "щоденна рулетка з рідкісним дропом і шансом VIP-ваучера", c_gamble: "міні-гра в кості на золото", c_trade: "безпечний обмін із подвійним блокуванням", c_redeem: "активація промокодів",
+          c_marry: "шлюби: +5% XP і золота + картка Love Points", c_action: "15 аніме-GIF: hug, pat, kiss та інші", c_image: "безпечний SFW-пошук картинок із пагінацією",
+          c_lb: "Війни Серверів (+5% XP & Gold) і 6 рейтингів", c_lang: "мова: EN, RU, UA, FR, ES", c_help: "інтерактивний Help Center",
+          c_modsetup: "опційний антирейд, антиспам, антипосилання (вимк за замовч.)", c_modtools: "інструменти модератора",
+          c_tickets: "приватні тікет-гілки з категоріями", c_embed: "конструктор ембедів", c_partner: "партнерства між серверами з антидублем",
+          faq_t: "Часті запитання", faq_s: "Короткі відповіді для власників серверів і гравців.",
+          q1: "Чи потрібні DeltaVerse права Administrator або Manage Roles?", a1: "Ні. DeltaVerse — верифікований Discord-бот із мінімальними правами: без <code>Administrator</code> і без <code>Manage Roles</code>.",
+          q2: "Чи спамить бот у канали одразу після додавання?", a2: "Ніколи. При додаванні бот надсилає лише одне ввічливе ПП із гайдом тому, хто його запросив, і не шумить у каналах.",
+          q3: "Чи читає ІІ Неон або зберігає всі повідомлення в чаті?", a3: "Ні. Звичайні повідомлення не логуються і не зберігаються. Контент тимчасово надсилається до Google Gemini API лише при явному пінгу/Reply боту, у виділеному ІІ-каналі або за командами <code>/neon play</code> і <code>/neon tldr</code>. Збережені факти (до 5) можна стерти командою <code>/neon memory clear</code>.",
+          q4: "Чи є в DeltaVerse Pay-to-Win?", a4: "Ні. У PvP діє захист <code>±5</code> рівнів і денні капи здобичі, предмети в <code>/rpg forge</code> ніколи не ламаються, а VIP-ваучер можна безкоштовно вибити в <code>/economy spin</code>.",
+          q5: "Які мови підтримує бот?", a5: "DeltaVerse нативно перекладено 5 мовами: англійською (EN), російською (RU), українською (UA), французькою (FR) та іспанською (ES). Мову можна змінити через <code>/info language</code>, а ІІ Неон автоматично відповідає мовою вашого повідомлення.",
+          sup_box_t: "Готові додати DeltaVerse на свій сервер?", sup_box_p: "Запросіть бота у два кліки, протестуйте будь-яку команду на нашому офіційному сервері або підтримайте хостинг і розвиток на Ko-fi з бонусами VIP.",
+          vip: "✨ VIP на Ko-fi", ft_sup: "Сервер підтримки"
         },
         fr: {
-          bv: "✓ Application vérifiée par Discord", bd: "🚀 En développement actif",
-          bc: "⚡ 37 commandes · 6 catégories", bp: "🔒 Permissions minimales (sans Admin)",
-          sub: "Un RPG joué directement dans Discord : donjons de 10 étages, duels PvP équitables, économie et échanges via 37 commandes slash en 5 langues. Anti-raid et tickets en option avec permissions minimales — vos messages ne sont jamais journalisés ni stockés.",
-          inv: "➕ Inviter DeltaVerse", bb: "⭐ Avis / Vote sur BotBoard", sup: "💬 Serveur de support", vip: "🌸 VIP sur Ko-fi",
-          how: "Aperçu", how_s: "Quelques commandes seulement à retenir, le reste se fait avec des boutons dans le message. Touchez une capture pour l'agrandir.",
-          cap_d: "<b>Donjons.</b> Combat au tour par tour : attaque, magie, défense et potions. Gagnez XP, or et butin.",
-          cap_p: "<b>Profil du héros.</b> Niveau, stats FOR / AGI / INT / CHA et équipement. Améliorez vos stats en un clic.",
-          cap_s: "<b>Roulette quotidienne.</b> De l'or, de l'équipement rare ou des objets légendaires chaque jour.",
-          d_t: "⚔️ Donjons de 3 salles", d_p: "Explorez 10 étages croissants avec <code>/rpg dungeon</code>, soignez-vous avec des potions et chassez l'équipement légendaire. Tous les PV sont restaurés après chaque donjon, avec une endurance rechargeable (12/12 gratuit, 15/15 VIP, +1 par heure) pour un progrès équilibré.",
-          f_t: "🔥 Duels PvP au tour par tour", f_p: "Défiez d'autres joueurs avec <code>/rpg fight</code> : attaque, magie, défense et potions. Règles fair-play : butin de 10 % d'or plafonné à 2 500g, protection d'écart de niveau (&gt;5 niveaux) et limite quotidienne par paire.",
-          e_t: "🪙 Économie des joueurs", e_p: "Les menus privés <code>/economy shop</code> et inventaire gardent le chat propre. Récompenses quotidiennes, roulette aux gains rares, paris de casino et échanges sécurisés entre joueurs.",
-          v_t: "🛡️ Confidentialité et outils", v_p: "Vos messages ne sont jamais journalisés ni stockés — leur contenu n'est inspecté en mémoire que si un administrateur active explicitement Anti-Invite/Anti-Lien dans <code>/mod setup</code>. Permissions OAuth minimales (sans <code>Administrator</code>) ; anti-raid, anti-spam, tickets et embeds sont désactivés par défaut.",
-          cmd: "Commandes", cmd_s: "37 commandes slash publiques réparties en 6 catégories et 5 langues (EN, RU, UA, FR, ES). Commencez par /rpg profile et /rpg dungeon.",
+          nav_start: "Démarrer", nav_show: "Aperçu", nav_cmds: "Commandes", nav_faq: "FAQ",
+          bv: "✓ Vérifié par Discord", bp: "🔒 Sans Admin ni Manage Roles", bc: "⚡ 52 commandes · 5 langues",
+          h1: "RPG Anime, IA Neon & Économie pour Discord",
+          sub: "4 arbres de classes, donjons animés de 10 étages, forge sans casse, familiers, Guerres de Serveurs et mini-jeux IA Neon — sans spam ni auto-mod activée par défaut. Démarrez en 10 s avec <code>/rpg hub</code>.",
+          inv: "➕ Inviter DeltaVerse", sup: "💬 Tester sur le serveur",
+          inv2: "➕ Inviter DeltaVerse", sup2: "💬 Serveur de support",
+          st_1: "Commandes slash publiques", st_2: "Langues natives", st_3: "Arbres de classes (3 paliers)", st_4: "Spam à l'arrivée & Admin",
+          start_t: "Démarrer en 30 secondes", start_s: "Sans configuration lourde, sans bruit dans le chat et sans permissions risquées.",
+          s1_t: "Invitez en sécurité", s1_p: "Sans <code>Administrator</code> ni <code>Manage Roles</code>. Envoie uniquement un MP poli à l'inviteur — zéro spam en salon.",
+          s2_t: "Tapez /rpg hub ou @DeltaVerse", s2_p: "Choisissez votre classe, lancez un donjon à 10 étages ou jouez aux mini-jeux IA <code>/neon play</code> en quelques secondes.",
+          s3_t: "Jouez solo ou unissez le serveur", s3_p: "Lancez des expéditions hors ligne, affrontez le Boss Mondial et gagnez les Guerres de Serveurs pour <strong>+5 % XP & Or</strong>.",
+          show_t: "Ce que contient DeltaVerse", show_s: "Choisissez un pilier ci-dessous pour découvrir les mécaniques et l'aperçu en jeu dans Discord.",
+          tab_rpg: "⚔️ RPG & Classes", tab_ai: "✨ IA Neon", tab_pvp: "🔥 PvP & Guerres", tab_eco: "🪙 Économie & Social", tab_adm: "🛡️ Pour Admins",
+          p1_h: "RPG complet en chat — zéro casse d'équipement",
+          p1_1: "<strong>4 arbres de classes + Ultis (<code>/rpg class</code>) :</strong> évoluez sur 3 paliers (<em>Ronin→Samurai→Kensei</em>, <em>Apprentice→Battlemage→Archmage</em>, <em>Rogue→Assassin→Shadow Phantom</em>, <em>Squire→Paladin→Sakura Templar</em>) avec passifs et jauge Ulti <code>0–100%</code>.",
+          p1_2: "<strong>Donjons animés de 10 étages (<code>/rpg dungeon</code>) :</strong> 10 biomes, 7 événements aléatoires et budget quotidien équitable (<code>15 Gratuit</code> / <code>22 VIP</code>, reset <code>00:00 UTC</code>).",
+          p1_3: "<strong>Forge sans casse & Expéditions :</strong> améliorez jusqu'à <code>+10</code> via <code>/rpg forge</code> (<code>+1..+3</code> 100 % sûr, jamais de destruction), expéditions de <code>30m–12h</code> (<code>/rpg expedition</code>) et <code>8</code> espèces de familiers (<code>/rpg pet</code>).",
+          dc_used_rpg: "a utilisé", mk1_t: "⚔️ Étage 7 · Sanctuaire Cyber — Boss",
+          mk1_b: "Classe : <b>Kensei</b> (Palier 3) · Forge : <code>+4 Sans casse</code> · Familier : Kitsune<br/>Ulti : <b>100 % PRÊT</b> · Runs du jour : <code>14 / 15</code>",
+          mk1_f1k: "Expédition", mk1_f1v: "Auto-run 4h · Prêt", mk1_f2k: "Événement", mk1_f2v: "Alchimiste · +30 % Butin",
+          mk1_b1: "⚔️ Attaquer", mk1_b2: "⚡ Ulti 100%", mk1_b3: "🧪 Potion",
+          p2_h: "Compagnon IA Neon & mini-jeux en chat",
+          p2_1: "<strong>Chat naturel & vision :</strong> mentionnez <code>@DeltaVerse</code>, répondez-lui ou utilisez un salon IA dédié. Comprend jusqu'à 2 images, les Embeds et s'adapte à votre langue.",
+          p2_2: "<strong>4 mini-jeux IA (<code>/neon play</code>) :</strong> 🎯 <b>Quiz</b> (5 manches sur tout sujet), 🔍 <b>3 indices</b>, 🗺️ <b>Mini-aventure</b> et ⚖️ <b>Tribunal de Neon</b> (débat 1v1 avec verdict IA).",
+          p2_3: "<strong>Mémoire & TL;DR instantané :</strong> garde jusqu'à <code>5</code> faits via <code>/neon memory</code> (consultables/effaçables) et résume les <code>10–80</code> derniers messages avec <code>/neon tldr</code> sans journaliser le chat.",
+          dc_used_ai: "a utilisé", mk2_say: "Choisissez un jeu pour ce salon ! Ou répondez-moi avec un mème ou une capture.",
+          mk2_t: "✨ Arcade IA Neon — En direct", mk2_b: "Mémoire : <code>2 / 5 faits</code> · <code>/neon tldr</code> prêt (10–80 msgs)",
+          mk2_b1: "🎯 Quiz", mk2_b2: "🔍 3 indices", mk2_b3: "🗺️ Mini-aventure", mk2_b4: "⚖️ Tribunal de Neon",
+          p3_h: "PvP équitable, Boss Mondial & Guerres de Serveurs",
+          p3_1: "<strong>PvP tactique (<code>/rpg fight</code>) :</strong> duels au tour par tour avec Ultis, protection <code>±5</code> niveaux et plafonds (<code>5 000g/duel</code>, <code>15 000g/jour</code>, max 3 duels à butin/24h par paire).",
+          p3_2: "<strong>Boss Mondial hebdomadaire (<code>/rpg boss</code>) :</strong> 4 boss rotatifs, <code>3</code> frappes/jour (<code>4</code> VIP) + dégâts passifs de donjon et classement des dégâts.",
+          p3_3: "<strong>Guerres de Serveurs (<code>/info leaderboard</code>) :</strong> saisons hebdomadaires (Lun–Dim UTC) filtrant les comptes &lt;24h. Le serveur gagnant obtient <strong>+5 % XP & Or</strong> et le titre <em>Season Champion</em>.",
+          dc_used_pvp: "a utilisé", mk3_t: "🏆 Guerres de Serveurs & Boss Mondial",
+          mk3_b: "#1 <b>Astral Guild</b> — 14 820 pts (Bonus : <code>+5% XP &amp; Gold</code>)<br/>Boss Mondial : <b>Léviathan Abyssal</b> · PV 28 %",
+          mk3_f1k: "PvP Fair-Play", mk3_f1v: "±5 niv. · max 5k/duel", mk3_f2k: "Cycle Saison", mk3_f2v: "Chaque Lun–Dim UTC",
+          mk3_b1: "🔥 Défier", mk3_b2: "🐉 Frapper le Boss (3/3)",
+          p4_h: "Économie Anti-P2W, échanges sûrs & social",
+          p4_1: "<strong>Séries & Roulette :</strong> <code>/economy daily</code> monte jusqu'à <code>+60 %</code> + bonus jour 7. <code>/economy spin</code> (<code>1x Gratuit</code> / <code>2x VIP</code>) peut même offrir un <strong>bon VIP gratuit</strong> !",
+          p4_2: "<strong>Chat propre & échanges vérifiés :</strong> <code>/economy shop</code> privé (20 articles) et <code>/economy trade</code> à double verrouillage.",
+          p4_3: "<strong>Mariages & réactions anime :</strong> <code>/marry</code> octroie <strong>+5 % XP & Or</strong> et une carte <code>/marriage</code>, avec 15 GIFs <code>/action</code> et recherche SFW <code>/image</code>.",
+          dc_used_eco: "a utilisé", mk4_t: "🎡 Roulette quotidienne — Gain rare !",
+          mk4_b: "Gain : <b>Bon VIP (7 jours)</b> + <code>1 250g</code><br/>Série : <b>Jour 7</b> (+60 % + Potion)",
+          mk4_b1: "🤝 Échange sûr", mk4_b2: "💍 Mariage +5%",
+          p5_h: "Pensé pour les admins — zéro surcharge",
+          p5_1: "<strong>Permissions minimales :</strong> app vérifiée sans <code>Administrator</code> ni <code>Manage Roles</code>. Détecte la langue et envoie un MP poli uniquement à l'inviteur.",
+          p5_2: "<strong>Auto-mod optionnelle (<code>/mod setup</code>) :</strong> anti-raid, anti-spam et anti-liens <strong>désactivés par défaut</strong>. Les messages ne sont jamais journalisés ni stockés.",
+          p5_3: "<strong>Outils communautaires :</strong> fils de tickets privés (<code>/admin setup-tickets</code>), créateur d'Embed (<code>/admin embed</code>) et partenariats anti-doublon (<code>/partner</code>).",
+          dc_used_adm: "a utilisé", mk5_t: "🛡️ Sécurité & Panneau Admin",
+          mk5_b: "Perms OAuth : <code>Minimales (sans Admin)</code><br/>Auto-Mod : <b>OFF par défaut</b> · Logs : <b>Jamais stockés</b>",
+          mk5_f1k: "Tickets", mk5_f1v: "Fils privés prêts", mk5_f2k: "Partenaires", mk5_f2v: "Anti-doublon + Stats",
+          mk5_b1: "🎫 Configurer Tickets", mk5_b2: "⚙️ Activer Anti-Raid",
+          how: "Captures réelles dans Discord", how_s: "La plupart des actions se font par boutons directement dans le message. Touchez une capture pour l'agrandir.",
+          cap_hub: "<b>RPG Hub (<code>/rpg hub</code>).</b> Classe, familier, budget donjon, expéditions, Boss Mondial et 13 boutons en un menu.",
+          cap_nplay: "<b>Mini-jeux Neon (<code>/neon play</code>).</b> Quiz, 3 indices, Mini-aventure et Tribunal de Neon directement en chat.",
+          cap_forge: "<b>Forge (<code>/rpg forge</code>).</b> <code>+1..+3</code> est 100 % sûr — les échecs ne détruisent ni ne rétrogradent jamais l'équipement.",
+          cap_nchat: "<b>Chat IA Neon (<code>@DeltaVerse</code>).</b> Discussion naturelle par mention ou Réponse avec lecture d'images et d'Embeds.",
+          cap_d: "<b>Donjons (<code>/rpg dungeon</code>).</b> Combat animé au tour par tour : attaque, magie, défense, potions et 7 événements aléatoires.",
+          cap_ach: "<b>Succès et Titres (<code>/rpg achievements</code>).</b> Débloquez 10 jalons RPG, réclamez de l'or et équipez vos titres.",
+          cmd: "Explorateur de commandes", cmd_s: "52 commandes slash publiques en 7 catégories et 5 langues natives (EN, RU, UA, FR, ES). Cliquez sur une commande pour la copier.",
+          cf_rpg: "⚔️ RPG", cf_ai: "✨ IA Neon", cf_eco: "💰 Économie", cf_soc: "💍 Social", cf_info: "🏆 Infos", cf_mod: "🛡️ Mod", cf_srv: "🤝 Serveur", cf_all: "Toutes (7)",
+          c_hub: "menu RPG central et actions rapides", c_profile: "stats, équipement, bonus et kit de départ", c_class: "4 arbres de classes (3 paliers) & Ultis", c_dungeon: "donjons animés de 10 étages (15 Gratuit / 22 VIP/jour, 7 événements)", c_exp: "auto-expéditions hors ligne (30m–12h)", c_forge: "amélioration d'équipement +1..+10 sans casse", c_pet: "8 espèces de familiers et bonus", c_boss: "Boss Mondial hebdomadaire du serveur", c_fight: "duel PvP équitable (±5 niv., plafonds 5 000g/duel & 15 000g/jour)", c_equip: "équiper armes, armures et amulettes",
+          g_ai: "✨ Compagnon IA Neon", c_aichat: "chat en direct avec lecture d'images et d'Embeds", c_aiplay: "4 mini-jeux IA : Quiz, 3 indices, Mini-aventure, Tribunal de Neon", c_aitldr: "résumé rapide des 10–80 derniers messages du salon", c_aimem: "voir ou effacer jusqu'à 5 faits de mémoire IA",
           g_eco: "💰 Économie", g_soc: "💍 Social", g_info: "🏆 Infos", g_mod: "🛡️ Modération (admins)", g_srv: "🤝 Outils serveur",
-          c_profile: "stats, équipement et bonus du héros", c_dungeon: "donjon, étages 1 à 10", c_fight: "duel PvP avec un joueur", c_equip: "équiper un objet",
-          c_daily: "récompense quotidienne", c_shop: "boutique : potions, armes, armures, amulettes", c_spin: "roulette quotidienne", c_gamble: "mini-jeu d'or", c_trade: "échange avec un joueur",
-          c_marry: "mariage : +5 % d'XP et d'or", c_action: "GIF anime : hug, pat, kiss et plus", c_image: "recherche d'images sécurisée",
-          c_lb: "classements serveur, global et serveurs", c_lang: "langue : EN, RU, UA, FR, ES",
-          c_modsetup: "anti-raid, anti-spam, anti-liens", c_modtools: "outils de modération",
-          c_tickets: "panneau de tickets avec catégories", c_embed: "créateur d'embeds", c_partner: "partenariats entre serveurs",
-          notice: "✨ <strong>Développement actif :</strong> vous aimez DeltaVerse ? Laissez un avis ou votez sur <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> et partagez vos retours sur notre serveur de support !"
+          c_daily: "récompense quotidienne et série (jusqu'à +60 %)", c_shop: "boutique privée : potions, armes, armures, amulettes", c_spin: "roulette quotidienne avec gains rares et chance de bon VIP", c_gamble: "mini-jeu de dés en or", c_trade: "échange sûr avec double verrouillage", c_redeem: "utiliser des codes promo",
+          c_marry: "mariage : +5 % XP & or + carte Love Points", c_action: "15 GIFs anime : hug, pat, kiss et plus", c_image: "recherche d'images SFW sécurisée",
+          c_lb: "Guerres de Serveurs (+5 % XP & Or) et 6 classements", c_lang: "langue : EN, RU, UA, FR, ES", c_help: "centre d'aide interactif",
+          c_modsetup: "anti-raid, anti-spam, anti-liens (désactivé par défaut)", c_modtools: "outils de modération",
+          c_tickets: "fils de tickets privés avec catégories", c_embed: "créateur d'embeds", c_partner: "partenariats entre serveurs avec anti-doublon",
+          faq_t: "Questions fréquentes", faq_s: "Réponses rapides pour les administrateurs et les joueurs.",
+          q1: "DeltaVerse demande-t-il Administrator ou Manage Roles ?", a1: "Non. DeltaVerse est une application vérifiée qui ne demande que le strict minimum — sans <code>Administrator</code> ni <code>Manage Roles</code>.",
+          q2: "Le bot va-t-il spammer nos salons à son arrivée ?", a2: "Jamais. À l'ajout, DeltaVerse envoie uniquement un MP poli d'accueil à l'inviteur et reste silencieux dans vos salons.",
+          q3: "L'IA Neon lit-elle ou stocke-t-elle tous les messages ?", a3: "Non. Les messages normaux ne sont jamais journalisés ni stockés. Le contenu est envoyé temporairement à Google Gemini API uniquement lors d'une mention/réponse, dans un salon IA dédié ou via <code>/neon play</code> et <code>/neon tldr</code>. Les faits enregistrés (max 5) s'effacent à tout moment avec <code>/neon memory clear</code>.",
+          q4: "DeltaVerse est-il Pay-to-Win ?", a4: "Non. Le PvP impose une protection de <code>±5</code> niveaux et des plafonds quotidiens, les objets ne cassent jamais dans <code>/rpg forge</code> et des bons VIP tombent même gratuitement dans <code>/economy spin</code>.",
+          q5: "Quelles langues sont prises en charge ?", a5: "DeltaVerse est traduit nativement en 5 langues : anglais (EN), russe (RU), ukrainien (UA), français (FR) et espagnol (ES). Changez via <code>/info language</code> ; l'IA Neon répond automatiquement dans votre langue.",
+          sup_box_t: "Prêt à ajouter DeltaVerse sur votre serveur ?", sup_box_p: "Invitez le bot en deux clics, testez chaque commande sur notre serveur officiel ou soutenez l'hébergement sur Ko-fi.",
+          vip: "✨ VIP sur Ko-fi", ft_sup: "Serveur de support"
         },
         es: {
-          bv: "✓ Aplicación verificada por Discord", bd: "🚀 En desarrollo activo",
-          bc: "⚡ 37 comandos · 6 categorías", bp: "🔒 Permisos mínimos (sin Admin)",
-          sub: "Un RPG jugado directamente en Discord: mazmorras de 10 pisos, duelos PvP justos, economía e intercambio con 37 comandos slash en 5 idiomas. Anti-raid y tickets opcionales con permisos mínimos: tus mensajes nunca se registran ni almacenan.",
-          inv: "➕ Invitar a DeltaVerse", bb: "⭐ Reseñar / Votar en BotBoard", sup: "💬 Servidor de soporte", vip: "🌸 VIP en Ko-fi",
-          how: "Así se ve", how_s: "Solo hay que recordar unos pocos comandos, el resto se hace con botones en el propio mensaje. Toca una captura para ampliarla.",
-          cap_d: "<b>Mazmorras.</b> Combate por turnos: ataque, magia, defensa y pociones. Gana XP, oro y botín.",
-          cap_p: "<b>Perfil del héroe.</b> Nivel, estadísticas STR / AGI / INT / LUK y equipo. Mejora tus stats con un clic.",
-          cap_s: "<b>Ruleta diaria.</b> Oro, equipo raro u objetos legendarios cada día.",
-          d_t: "⚔️ Mazmorras de 3 salas", d_p: "Explora 10 pisos crecientes con <code>/rpg dungeon</code>, cúrate con pociones y busca equipo legendario. El HP completo se restaura tras cada partida, con resistencia recargable (12/12 gratis, 15/15 VIP, +1 cada hora) para un progreso justo.",
-          f_t: "🔥 Duelos PvP por turnos", f_p: "Reta a otros jugadores con <code>/rpg fight</code>: ataque, magia, defensa y pociones. Con reglas de juego limpio: botín del 10 % de oro con tope de 2.500g, protección por diferencia de nivel (&gt;5 niveles) y límite diario por pareja.",
-          e_t: "🪙 Economía de jugadores", e_p: "Los menús privados de <code>/economy shop</code> e inventario mantienen el chat limpio. Recompensas diarias, ruleta con premios raros, apuestas de casino e intercambio seguro entre jugadores.",
-          v_t: "🛡️ Privacidad y herramientas", v_p: "Tus mensajes nunca se registran ni almacenan — el contenido solo se inspecciona en memoria si un admin activa Anti-Invitaciones/Anti-Enlaces en <code>/mod setup</code>. Permisos OAuth mínimos (sin <code>Administrator</code>); anti-raid, anti-spam, tickets y embeds vienen desactivados por defecto.",
-          cmd: "Comandos", cmd_s: "37 comandos slash públicos en 6 categorías y 5 idiomas (EN, RU, UA, FR, ES). Empieza con /rpg profile y /rpg dungeon.",
+          nav_start: "Inicio", nav_show: "Funciones", nav_cmds: "Comandos", nav_faq: "FAQ",
+          bv: "✓ Verificado por Discord", bp: "🔒 Sin Admin ni Manage Roles", bc: "⚡ 52 comandos · 5 idiomas",
+          h1: "RPG Anime, IA Neon y Economía para Discord",
+          sub: "4 ramas de clases, mazmorras animadas de 10 pisos, forja sin rotura, mascotas, Guerras de Servidores y minijuegos IA Neon — sin spam en canales y automod desactivado por defecto. Empieza en 10 s con <code>/rpg hub</code>.",
+          inv: "➕ Invitar a DeltaVerse", sup: "💬 Probar en el servidor",
+          inv2: "➕ Invitar a DeltaVerse", sup2: "💬 Servidor de soporte",
+          st_1: "Comandos slash públicos", st_2: "Idiomas nativos", st_3: "Ramas de clase (3 niveles)", st_4: "Spam al entrar y Admin",
+          start_t: "Empieza en 30 segundos", start_s: "Sin configuración pesada, sin ruido en el chat y sin permisos peligrosos.",
+          s1_t: "Invita de forma segura", s1_p: "Sin <code>Administrator</code> ni <code>Manage Roles</code>. Envía solo un MD amable a quien lo invita — cero spam en canales.",
+          s2_t: "Escribe /rpg hub o @DeltaVerse", s2_p: "Elige tu clase, entra en mazmorras de 10 pisos o lanza un chat y minijuegos <code>/neon play</code> en segundos.",
+          s3_t: "Juega solo o une a tu servidor", s3_p: "Haz expediciones sin conexión, derrota al Jefe Mundial y gana las Guerras de Servidores por <strong>+5 % XP y Oro</strong>.",
+          show_t: "Qué hay dentro de DeltaVerse", show_s: "Elige una categoría para ver las mecánicas clave y cómo luce en Discord.",
+          tab_rpg: "⚔️ RPG y Clases", tab_ai: "✨ IA Neon", tab_pvp: "🔥 PvP y Guerras", tab_eco: "🪙 Economía y Social", tab_adm: "🛡️ Para Admins",
+          p1_h: "RPG profundo en chat — cero rotura de objetos",
+          p1_1: "<strong>4 ramas de clase + Ultis (<code>/rpg class</code>):</strong> evoluciona en 3 niveles (<em>Ronin→Samurai→Kensei</em>, <em>Apprentice→Battlemage→Archmage</em>, <em>Rogue→Assassin→Shadow Phantom</em>, <em>Squire→Paladin→Sakura Templar</em>) con pasivas y barra Ulti <code>0–100%</code>.",
+          p1_2: "<strong>Mazmorras animadas de 10 pisos (<code>/rpg dungeon</code>):</strong> 10 biomas, 7 eventos aleatorios y presupuesto diario justo (<code>15 Gratis</code> / <code>22 VIP</code>, reinicio <code>00:00 UTC</code>).",
+          p1_3: "<strong>Forja sin rotura y Expediciones:</strong> mejora hasta <code>+10</code> en <code>/rpg forge</code> (<code>+1..+3</code> 100 % seguro, nunca se rompe), expediciones de <code>30m–12h</code> (<code>/rpg expedition</code>) y <code>8</code> especies de mascotas (<code>/rpg pet</code>).",
+          dc_used_rpg: "usó", mk1_t: "⚔️ Piso 7 · Santuario Cyber — Jefe",
+          mk1_b: "Clase: <b>Kensei</b> (Nivel 3) · Forja: <code>+4 Sin rotura</code> · Mascota: Kitsune<br/>Ulti: <b>100 % LISTA</b> · Cupo diario: <code>14 / 15</code>",
+          mk1_f1k: "Expedición", mk1_f1v: "Auto-run 4h · Lista", mk1_f2k: "Evento", mk1_f2v: "Alquimista · +30 % Botín",
+          mk1_b1: "⚔️ Atacar", mk1_b2: "⚡ Ulti 100%", mk1_b3: "🧪 Poción",
+          p2_h: "Compañero IA Neon y minijuegos en chat",
+          p2_1: "<strong>Chat natural y visión:</strong> menciona a <code>@DeltaVerse</code>, respóndele o usa un canal IA dedicado. Lee hasta 2 imágenes, Embeds y responde en tu idioma automáticamente.",
+          p2_2: "<strong>4 minijuegos IA (<code>/neon play</code>):</strong> 🎯 <b>Quiz</b> (5 rondas de cualquier tema), 🔍 <b>3 pistas</b>, 🗺️ <b>Mini-aventura</b> y ⚖️ <b>Corte de Neon</b> (debates 1v1 con veredicto IA).",
+          p2_3: "<strong>Memoria y TL;DR al instante:</strong> guarda hasta <code>5</code> datos breves con <code>/neon memory</code> (ver o borrar cuando quieras) y resume los últimos <code>10–80</code> mensajes con <code>/neon tldr</code> sin guardar el chat.",
+          dc_used_ai: "usó", mk2_say: "¡Elige un juego para el canal! O respóndeme con un meme o captura.",
+          mk2_t: "✨ Arcade IA Neon — En vivo", mk2_b: "Memoria: <code>2 / 5 datos</code> · <code>/neon tldr</code> listo (10–80 msgs)",
+          mk2_b1: "🎯 Quiz", mk2_b2: "🔍 3 pistas", mk2_b3: "🗺️ Mini-aventura", mk2_b4: "⚖️ Corte de Neon",
+          p3_h: "PvP justo, Jefe Mundial y Guerras de Servidores",
+          p3_1: "<strong>PvP táctico (<code>/rpg fight</code>):</strong> duelos por turnos con Ultis, protección <code>±5</code> niveles y topes (<code>5.000g/duelo</code>, <code>15.000g/día</code>, máx. 3 duelos con botín/24h por pareja).",
+          p3_2: "<strong>Jefe Mundial semanal (<code>/rpg boss</code>):</strong> 4 jefes rotativos, <code>3</code> golpes/día (<code>4</code> VIP) + daño pasivo de mazmorras y ranking de daño.",
+          p3_3: "<strong>Guerras de Servidores (<code>/info leaderboard</code>):</strong> temporadas semanales (Lun–Dom UTC) que filtran cuentas &lt;24h. El servidor ganador recibe <strong>+5 % XP y Oro</strong> y el título <em>Season Champion</em>.",
+          dc_used_pvp: "usó", mk3_t: "🏆 Guerras de Servidores y Jefe Mundial",
+          mk3_b: "#1 <b>Astral Guild</b> — 14.820 pts (Bonus: <code>+5% XP &amp; Gold</code>)<br/>Jefe Mundial: <b>Leviatán Abisal</b> · HP 28 %",
+          mk3_f1k: "PvP Justo", mk3_f1v: "±5 niv. · tope 5k/duelo", mk3_f2k: "Ciclo Temporada", mk3_f2v: "Semanal Lun–Dom UTC",
+          mk3_b1: "🔥 Retar a duelo", mk3_b2: "🐉 Golpear Jefe (3/3)",
+          p4_h: "Economía Anti-P2W, intercambios seguros y social",
+          p4_1: "<strong>Rachas y Ruleta:</strong> <code>/economy daily</code> sube hasta <code>+60 %</code> + bonus día 7. <code>/economy spin</code> (<code>1x Gratis</code> / <code>2x VIP</code>) incluso puede dar un <strong>vale VIP gratis</strong>!",
+          p4_2: "<strong>Chat limpio e intercambios seguros:</strong> <code>/economy shop</code> privado (20 artículos) y <code>/economy trade</code> con doble bloqueo.",
+          p4_3: "<strong>Matrimonios y reacciones anime:</strong> <code>/marry</code> da <strong>+5 % XP y Oro</strong> y tarjeta <code>/marriage</code>, además de 15 GIFs <code>/action</code> y búsqueda SFW <code>/image</code>.",
+          dc_used_eco: "usó", mk4_t: "🎡 Ruleta diaria — ¡Premio raro!",
+          mk4_b: "Ganaste: <b>Vale VIP (7 días)</b> + <code>1.250g</code><br/>Racha diaria: <b>Día 7</b> (+60 % + Poción)",
+          mk4_b1: "🤝 Intercambio seguro", mk4_b2: "💍 Matrimonio +5%",
+          p5_h: "Pensado para dueños de servidores — cero ruido",
+          p5_1: "<strong>Permisos mínimos:</strong> app verificada sin <code>Administrator</code> ni <code>Manage Roles</code>. Detecta el idioma y envía un MD amable solo a quien invita.",
+          p5_2: "<strong>Automod opcional (<code>/mod setup</code>):</strong> anti-raid, anti-spam y anti-enlaces <strong>desactivados por defecto</strong>. Tus mensajes nunca se registran ni almacenan.",
+          p5_3: "<strong>Herramientas de comunidad:</strong> hilos de tickets privados (<code>/admin setup-tickets</code>), creador de Embeds (<code>/admin embed</code>) y alianzas anti-duplicado (<code>/partner</code>).",
+          dc_used_adm: "usó", mk5_t: "🛡️ Seguridad y Panel de Admin",
+          mk5_b: "Permisos OAuth: <code>Mínimos (sin Admin)</code><br/>Auto-Mod: <b>OFF por defecto</b> · Logs: <b>Nunca guardados</b>",
+          mk5_f1k: "Tickets", mk5_f1v: "Hilos privados listos", mk5_f2k: "Alianzas", mk5_f2v: "Anti-duplicado + Stats",
+          mk5_b1: "🎫 Configurar Tickets", mk5_b2: "⚙️ Activar Anti-Raid",
+          how: "Capturas reales de Discord", how_s: "La mayoría de acciones funcionan con botones dentro del mensaje. Toca una captura para ampliarla.",
+          cap_hub: "<b>RPG Hub (<code>/rpg hub</code>).</b> Clase, mascota, cupo diario, expediciones, Jefe Mundial y 13 botones en un solo panel.",
+          cap_nplay: "<b>Minijuegos Neon (<code>/neon play</code>).</b> Quiz, 3 pistas, Mini-aventura y Corte de Neon directo en el chat.",
+          cap_forge: "<b>Forja (<code>/rpg forge</code>).</b> <code>+1..+3</code> es 100 % seguro — los fallos nunca destruyen ni degradan tu equipo.",
+          cap_nchat: "<b>Chat IA Neon (<code>@DeltaVerse</code>).</b> Conversación natural por mención o Respuesta leyendo imágenes y Embeds.",
+          cap_d: "<b>Mazmorras (<code>/rpg dungeon</code>).</b> Combate animado por turnos: ataque, magia, defensa, pociones y 7 eventos aleatorios.",
+          cap_ach: "<b>Logros y Títulos (<code>/rpg achievements</code>).</b> Desbloquea 10 hitos RPG, reclama oro y equipa títulos únicos.",
+          cmd: "Explorador de comandos", cmd_s: "52 comandos slash públicos en 7 categorías y 5 idiomas nativos (EN, RU, UA, FR, ES). Haz clic en cualquier comando para copiarlo.",
+          cf_rpg: "⚔️ RPG", cf_ai: "✨ IA Neon", cf_eco: "💰 Economía", cf_soc: "💍 Social", cf_info: "🏆 Info", cf_mod: "🛡️ Mod", cf_srv: "🤝 Servidor", cf_all: "Todos (7)",
+          c_hub: "panel central RPG y acciones rápidas", c_profile: "estadísticas, equipo, bonus y kit inicial", c_class: "4 ramas de clase (3 niveles) y Ultis", c_dungeon: "mazmorras animadas de 10 pisos (15 Gratis / 22 VIP/día, 7 eventos)", c_exp: "auto-expediciones sin conexión (30m–12h)", c_forge: "mejora de equipo +1..+10 sin rotura", c_pet: "8 especies de mascotas, comida y bonus", c_boss: "encuentro semanal de Jefe Mundial del servidor", c_fight: "duelo PvP justo (±5 niv., topes 5.000g/duelo y 15.000g/día)", c_equip: "equipar armas, armaduras y amuletos",
+          g_ai: "✨ Compañero IA Neon", c_aichat: "chat en vivo con comprensión de imágenes y Embeds", c_aiplay: "4 minijuegos IA: Quiz, 3 pistas, Mini-aventura, Corte de Neon", c_aitldr: "resumen rápido de los últimos 10–80 mensajes del canal", c_aimem: "ver o borrar hasta 5 datos de memoria IA",
           g_eco: "💰 Economía", g_soc: "💍 Social", g_info: "🏆 Info", g_mod: "🛡️ Moderación (admins)", g_srv: "🤝 Herramientas del servidor",
-          c_profile: "estadísticas, equipo y bonus del héroe", c_dungeon: "mazmorra, pisos 1 a 10", c_fight: "duelo PvP con un jugador", c_equip: "equipar un objeto",
-          c_daily: "recompensa diaria", c_shop: "tienda: pociones, armas, armaduras, amuletos", c_spin: "ruleta diaria", c_gamble: "minijuego de oro", c_trade: "intercambio con un jugador",
-          c_marry: "matrimonio: +5 % de XP y oro", c_action: "GIFs anime: hug, pat, kiss y más", c_image: "búsqueda de imágenes segura",
-          c_lb: "rankings del servidor, global y de servidores", c_lang: "idioma: EN, RU, UA, FR, ES",
-          c_modsetup: "anti-raid, anti-spam, anti-enlaces", c_modtools: "herramientas de moderación",
-          c_tickets: "panel de tickets con categorías", c_embed: "creador de embeds", c_partner: "alianzas entre servidores",
-          notice: "✨ <strong>Desarrollo activo:</strong> ¿te gusta DeltaVerse? Deja una reseña o vota en <a href=\"https://www.botboard.gg/bots/deltaverse\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--pink)\">BotBoard.gg</a> y comparte tus ideas en nuestro servidor de soporte!"
+          c_daily: "recompensa diaria y racha (hasta +60 %)", c_shop: "tienda privada: pociones, armas, armaduras, amuletos", c_spin: "ruleta diaria con premios raros y opción de vale VIP", c_gamble: "minijuego de dados por oro", c_trade: "intercambio seguro con doble bloqueo", c_redeem: "canjear códigos promocionales",
+          c_marry: "matrimonio: +5 % XP y oro + tarjeta Love Points", c_action: "15 GIFs anime: hug, pat, kiss y más", c_image: "búsqueda segura de imágenes SFW",
+          c_lb: "Guerras de Servidores (+5 % XP y Oro) y 6 rankings", c_lang: "idioma: EN, RU, UA, FR, ES", c_help: "centro de ayuda interactivo",
+          c_modsetup: "anti-raid, anti-spam, anti-enlaces (desactivado por defecto)", c_modtools: "herramientas de moderación",
+          c_tickets: "hilos de tickets privados con categorías", c_embed: "creador de embeds", c_partner: "alianzas entre servidores con anti-duplicado",
+          faq_t: "Preguntas frecuentes", faq_s: "Respuestas rápidas para dueños de servidores y jugadores.",
+          q1: "¿Necesita DeltaVerse permisos de Administrator o Manage Roles?", a1: "No. DeltaVerse es una app verificada que solo solicita permisos mínimos — sin <code>Administrator</code> ni <code>Manage Roles</code>.",
+          q2: "¿El bot enviará spam a los canales al entrar?", a2: "Nunca. Al unirse, DeltaVerse envía solo un MD amable con la guía inicial a quien lo invitó y no molesta en los canales.",
+          q3: "¿La IA Neon lee o guarda todos los mensajes del chat?", a3: "No. Los mensajes normales nunca se registran ni almacenan. El contenido se envía temporalmente a Google Gemini API solo cuando mencionas/respondes al bot, en un canal IA dedicado o al usar <code>/neon play</code> y <code>/neon tldr</code>. Los datos guardados (máx. 5) se borran con <code>/neon memory clear</code>.",
+          q4: "¿DeltaVerse es Pay-to-Win?", a4: "No. El PvP aplica protección de <code>±5</code> niveles y topes diarios, los objetos nunca se rompen en <code>/rpg forge</code> y los vales VIP incluso salen gratis en <code>/economy spin</code>.",
+          q5: "¿Qué idiomas soporta?", a5: "DeltaVerse está traducido de forma nativa a 5 idiomas: inglés (EN), ruso (RU), ucraniano (UA), francés (FR) y español (ES). Cámbialo con <code>/info language</code>; la IA Neon responde en el idioma en que le escribas.",
+          sup_box_t: "¿Listo para llevar DeltaVerse a tu servidor?", sup_box_p: "Invita al bot en dos clics, prueba cada comando en nuestro servidor oficial o apoya el alojamiento y desarrollo en Ko-fi.",
+          vip: "✨ VIP en Ko-fi", ft_sup: "Servidor de soporte"
         }
       };
+
+      var curLang = 'en';
       var els = document.querySelectorAll('[data-i18n]');
       els.forEach(function (el) { el.setAttribute('data-en', el.innerHTML); });
       var buttons = document.querySelectorAll('.lang button');
+
       function setLang(l) {
+        curLang = l;
         document.documentElement.lang = l;
         els.forEach(function (el) {
           var k = el.getAttribute('data-i18n');
@@ -278,12 +1357,68 @@
         try { localStorage.setItem('dv-lang', l); } catch (e) {}
       }
       buttons.forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
+
       var saved = null;
       try { saved = localStorage.getItem('dv-lang'); } catch (e) {}
       var nav = (navigator.language || 'en').slice(0, 2);
       var start = saved || (nav === 'ru' || nav === 'uk' || nav === 'fr' || nav === 'es' ? nav : 'en');
       if (start !== 'en') setLang(start);
 
+      /* Showcase tabs */
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.showcase-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var id = btn.dataset.tab;
+          tabBtns.forEach(function (b) {
+            var on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.dataset.panel === id);
+          });
+        });
+      });
+
+      /* Command explorer filter */
+      var cmdTabs = document.querySelectorAll('.cmd-tab');
+      var cmdCards = document.querySelectorAll('.cmd-card');
+      cmdTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var cat = tab.dataset.cat;
+          cmdTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+          cmdCards.forEach(function (c) {
+            c.classList.toggle('hidden', cat !== 'all' && c.dataset.group !== cat);
+          });
+        });
+      });
+
+      /* Click-to-copy command */
+      var toast = document.getElementById('toast'), toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+      }
+      document.querySelectorAll('.cmd-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          var prefix = COPY_LABEL[curLang] || COPY_LABEL.en;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast(prefix + text.trim());
+            }).catch(function () {
+              showToast(prefix + text.trim());
+            });
+          } else {
+            showToast(prefix + text.trim());
+          }
+        });
+      });
+
+      /* Lightbox */
       var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'), last = null;
       function openLb(img, trigger) { lbimg.src = img.src; lbimg.alt = img.alt; lb.classList.add('open'); last = trigger; lb.querySelector('.x').focus(); }
       function closeLb() { lb.classList.remove('open'); if (last) last.focus(); }
@@ -293,15 +1428,6 @@
       lb.addEventListener('click', closeLb);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
     })();
-  </script>
-  <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-  <script>
-    kofiWidgetOverlay.draw('a_delta_f', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#794bc4',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
   </script>
 </body>
 </html>
