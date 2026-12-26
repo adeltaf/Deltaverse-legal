@@ -3,7 +3,7 @@ type: context
 universe: live
 status: verified
 verified_at: 2026-12-26
-commit: 1df68f6
+commit: 8906d03
 description: Публичный статический сайт DeltaVerse на GitHub Pages (лендинг, Privacy Policy, Terms of Service, скриншоты)
 ---
 
@@ -22,11 +22,11 @@ Do NOT load: `../_secrets/`, `../_backups/`, приватные модули `..
 
 | Путь | Назначение |
 | --- | --- |
-| [`index.html`](index.html) | Главный лендинг (тёмная тема, мета-теги OG/Twitter, витрина фич, все 38 публичных команд на 5 языках и 9 скриншотов) |
+| [`index.html`](index.html) | Главный лендинг (тёмная тема, мета-теги OG/Twitter, витрина фич, все 38 публичных команд на 5 языках — 131 i18n-ключ, Top.gg Vote CTA и 9 скриншотов) |
 | [`privacy.html`](privacy.html) | Privacy Policy (Application ID `1099036316882186341`, лимиты памяти Неон 15 личных / 25 серверных) |
 | [`terms.html`](terms.html) | Terms of Service (fair-play, Neon AI disclaimer, виртуальная валюта) |
 | `.nojekyll` | Отключает сборку Jekyll на GitHub Pages, чтобы отдавать чистую статику без рендера `CONTEXT.md` в HTML |
-| `images/` | `avatar.png`, `banner.png`, 9 витринных скриншотов (`01_rpg_hub.png`, `02_dungeon_combat.png`, `03_neon_ai_chat.png`, `04_neon_minigames.png`, `06_pets_expeditions.png`, `07_pvp_server_wars.png`, `08_economy_shop_votes.png`, `09_social_mod_tickets.png`, `10_multilang_setup.png`) |
+| `images/` | `avatar.png`, `banner.png` (`2560×1098` PNG), 9 витринных скриншотов (`01_rpg_hub.png`, `02_dungeon_combat.png`, `03_neon_ai_chat.png`, `04_neon_minigames.png`, `06_pets_expeditions.png`, `07_pvp_server_wars.png`, `08_economy_shop_votes.png`, `09_social_mod_tickets.png`, `10_multilang_setup.png`) |
 
 ## Правила
 
