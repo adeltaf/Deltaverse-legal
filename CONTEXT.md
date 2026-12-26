@@ -7,16 +7,16 @@ commit: 8906d03
 description: Публичный статический сайт DeltaVerse на GitHub Pages (лендинг, Privacy Policy, Terms of Service, скриншоты)
 ---
 
-# `Deltaverse-legal/` — Контракт сайта GitHub Pages (CONTEXT.md)
+# `website/` — Контракт сайта GitHub Pages (CONTEXT.md)
 
 Одно назначение: публичный лендинг, юридические страницы (`Privacy Policy`, `Terms of Service`) и витринные скриншоты DeltaVerse, публикуемые автоматически на `https://adeltaf.github.io/Deltaverse-legal/` из ветки `main`.
 
 ## Inputs
 
 - Reference (every run): [`../CONTEXT.md`](../CONTEXT.md) (правила синхронизации с ботом)
-- Reference (при сверке фактов): [`../Release DV/ARCHITECTURE.md`](../Release%20DV/ARCHITECTURE.md) (раздел 2 — публичный профиль бота)
+- Reference (при сверке фактов): [`../bot/ARCHITECTURE.md`](../bot/ARCHITECTURE.md) (раздел 2 — публичный профиль бота)
 
-Do NOT load: `../_secrets/`, `../_backups/`, приватные модули `../Release DV/nexus/` и `../Release DV/data/commands/owner.js`.
+Do NOT load: `../secrets/`, `../backups/`, приватные модули `../bot/nexus/` и `../bot/data/commands/owner.js`.
 
 ## Структура репозитория (`adeltaf/Deltaverse-legal`, ветка `main`)
 
@@ -31,11 +31,11 @@ Do NOT load: `../_secrets/`, `../_backups/`, приватные модули `..
 ## Правила
 
 1. **Публичный репозиторий:** никаких токенов, приватных ID серверов, `nexus/*`, `/owner` и удалённой музыки.
-2. **Стабильность URL:** не удалять и не переименовывать `images/avatar.png`, `images/banner.png` и активные скриншоты без обновления `index.html` и ссылок в `../Release DV/marketing/README.md`.
+2. **Стабильность URL:** не удалять и не переименовывать `images/avatar.png`, `images/banner.png` и активные скриншоты без обновления `index.html` и ссылок в `../bot/marketing/README.md`.
 3. **Публикация:** после проверок коммить и пушить в `main` (`git push origin main`, без `--force`) — GitHub Pages обновит сайт автоматически.
 4. **Чистая статика:** никаких тяжёлых сборщиков и npm-зависимостей — обычные HTML/CSS/JS и PNG.
 
 ## Check
 
-1. Открыть изменённые `index.html` / `privacy.html` / `terms.html` и проверить отсутствие битых путей в `images/` и соответствие фактов разделу 2 `../Release DV/ARCHITECTURE.md`.
+1. Открыть изменённые `index.html` / `privacy.html` / `terms.html` и проверить отсутствие битых путей в `images/` и соответствие фактов разделу 2 `../bot/ARCHITECTURE.md`.
 2. Проверить `git status` на отсутствие лишних файлов перед пушем в `main`.
