@@ -22,9 +22,10 @@ Do NOT load: `../secrets/`, `../backups/`, приватные модули `../b
 
 | Путь | Назначение |
 | --- | --- |
-| [`index.html`](index.html) | Главный лендинг (тёмная тема, мета-теги OG/Twitter, витрина фич, все 38 публичных команд на 5 языках — 131 i18n-ключ, Top.gg Vote CTA и 9 скриншотов) |
+| [`index.html`](index.html) | Главный лендинг (тёмная тема, мета-теги OG/Twitter + JSON-LD, витрина фич, 38 публичных команд на 5 языках — 135 i18n-ключей, Trust/FAQ, Top.gg Vote CTA и 9 скриншотов) |
 | [`privacy.html`](privacy.html) | Privacy Policy (Application ID `1099036316882186341`, лимиты памяти Неон 15 личных / 25 серверных) |
 | [`terms.html`](terms.html) | Terms of Service (fair-play, Neon AI disclaimer, виртуальная валюта) |
+| [`robots.txt`](robots.txt) / [`sitemap.xml`](sitemap.xml) | SEO-индексация для поисковиков (`index.html`, `privacy.html`, `terms.html`) |
 | `.nojekyll` | Отключает сборку Jekyll на GitHub Pages, чтобы отдавать чистую статику без рендера `CONTEXT.md` в HTML |
 | `images/` | `avatar.png`, `banner.png` (`2560×1098` PNG), 9 витринных скриншотов (`01_rpg_hub.png`, `02_dungeon_combat.png`, `03_neon_ai_chat.png`, `04_neon_minigames.png`, `06_pets_expeditions.png`, `07_pvp_server_wars.png`, `08_economy_shop_votes.png`, `09_social_mod_tickets.png`, `10_multilang_setup.png`) |
 

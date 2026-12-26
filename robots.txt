@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adeltaf.github.io/Deltaverse-legal/sitemap.xml

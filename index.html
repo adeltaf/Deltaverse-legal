@@ -17,10 +17,32 @@
   <meta property="og:title" content="DeltaVerse — Anime RPG, Neon AI &amp; Economy Discord Bot" />
   <meta property="og:description" content="38 public slash commands across 11 groups in 5 native languages: 4 class trees, 10-floor animated dungeons, offline expeditions, no-break forge, pets, World Boss, Server Wars &amp; 8 Neon AI party games. No Administrator or Manage Roles required." />
   <meta property="og:image" content="https://adeltaf.github.io/Deltaverse-legal/images/banner.png" />
+  <meta property="og:image:width" content="2560" />
+  <meta property="og:image:height" content="1098" />
+  <meta property="og:image:alt" content="DeltaVerse Anime RPG, Neon AI and Economy Discord Bot banner" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DeltaVerse — Anime RPG, Neon AI &amp; Economy Discord Bot" />
   <meta name="twitter:description" content="38 public slash commands across 11 groups in 5 native languages: 4 class trees, 10-floor animated dungeons, offline expeditions, no-break forge, pets, World Boss, Server Wars &amp; 8 Neon AI party games. No Administrator or Manage Roles required." />
   <meta name="twitter:image" content="https://adeltaf.github.io/Deltaverse-legal/images/banner.png" />
+  <meta name="twitter:image:alt" content="DeltaVerse Anime RPG, Neon AI and Economy Discord Bot banner" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DeltaVerse",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Discord",
+    "url": "https://adeltaf.github.io/Deltaverse-legal/",
+    "image": "https://adeltaf.github.io/Deltaverse-legal/images/banner.png",
+    "inLanguage": ["en", "ru", "uk", "fr", "es"],
+    "description": "Discord-verified anime RPG, Neon AI companion, and fair economy bot with 38 public slash commands across 11 groups in 5 native languages and minimal permissions.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <style>
     :root {
       --bg: #0A0E1A;
@@ -1219,7 +1241,7 @@
       <p class="lead" data-i18n="faq_s">Quick answers for server owners and players.</p>
     </div>
     <section class="faq">
-      <details>
+      <details open>
         <summary data-i18n="q1">Does DeltaVerse require Administrator or Manage Roles?</summary>
         <p data-i18n="a1">No. DeltaVerse is a Verified Discord App that requests only minimal permissions — no <code>Administrator</code> and no <code>Manage Roles</code>.</p>
       </details>
@@ -1238,6 +1260,14 @@
       <details>
         <summary data-i18n="q5">Which languages are supported?</summary>
         <p data-i18n="a5">DeltaVerse is natively translated into 5 languages: English (EN), Russian (RU), Ukrainian (UA), French (FR), and Spanish (ES). You can switch anytime via <code>/info language</code>, and Neon AI automatically replies in the language you write.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">How do the Quick-Start bonus and Top.gg vote rewards work?</summary>
+        <p data-i18n="a6">New players see a 3-step Quick-Start checklist in <code>/rpg hub</code> (pick a class, clear a dungeon, claim <code>/economy daily</code>) for a one-time <strong>+500g + 2× Health Potions</strong> bonus. Voting on Top.gg grants <strong>+300g + 1× Health Potion</strong> every 12h (and <strong>2× gold = 600g</strong> on weekends).</p>
+      </details>
+      <details>
+        <summary data-i18n="q7">How can server admins disable Auto-Mod or request data deletion?</summary>
+        <p data-i18n="a7">Auto-Mod is <strong>off by default</strong> and every filter can be toggled independently in <code>/mod setup</code>. Personal or server AI memory is deleted anytime via <code>/neon memory</code>, and full account/guild data removal can be requested on our Support Server (see <a href="privacy.html">Privacy Policy</a>).</p>
       </details>
     </section>
 
@@ -1347,6 +1377,8 @@
           q3: "Читает ли ИИ Неон или сохраняет все сообщения в чате?", a3: "Нет. Обычные сообщения не логируются и не хранятся. Контент временно отправляется в Google Gemini API только при явном пинге/Reply боту, в выделенном ИИ-канале или по командам <code>/neon play</code> и <code>/neon tldr</code>. Сохранённые записи (до 15 личных / 25 серверных) можно просмотреть или стереть в панели <code>/neon memory</code>.",
           q4: "Есть ли в DeltaVerse Pay-to-Win?", a4: "Нет. В PvP действует защита <code>±5</code> уровней и дневные капы лута, предметы в Кузнице (<code>/rpg hub</code>) никогда не ломаются, а VIP-ваучер можно бесплатно выбить в <code>/economy spin</code>.",
           q5: "Какие языки поддерживает бот?", a5: "DeltaVerse нативно переведён на 5 языков: английский (EN), русский (RU), украинский (UA), французский (FR) и испанский (ES). Язык меняется через <code>/info language</code>, а ИИ Неон автоматически отвечает на языке вашего сообщения.",
+          q6: "Как работают бонус Quick-Start и награды за голоса на Top.gg?", a6: "Новичкам в <code>/rpg hub</code> доступен чеклист из 3 шагов (выбрать класс, пройти данж, забрать <code>/economy daily</code>) с разовой наградой <strong>+500g и 2× зелья лечения</strong>. Голос на Top.gg даёт <strong>+300g + 1× зелье</strong> каждые 12ч (а по выходным — <strong>2× золота = 600g</strong>).",
+          q7: "Как отключить автомод или удалить данные?", a7: "Автомод <strong>выключен по умолчанию</strong>, а любой фильтр можно включить или выключить в <code>/mod setup</code>. Память Неон очищается в любой момент через <code>/neon memory</code>, а полное удаление данных аккаунта или сервера доступно через сервер поддержки (см. <a href=\"privacy.html\">Privacy Policy</a>).",
           sup_box_t: "Готовы добавить DeltaVerse на свой сервер?", sup_box_p: "Пригласите бота в два клика, протестируйте любую команду на нашем официальном сервере или поддержите хостинг и развитие на Ko-fi с бонусами VIP.",
           vip: "✨ VIP на Ko-fi", vote_topgg: "🗳️ Голосовать на Top.gg (+300g)", ft_sup: "Сервер поддержки"
         },
@@ -1411,6 +1443,8 @@
           q3: "Чи читає ІІ Неон або зберігає всі повідомлення в чаті?", a3: "Ні. Звичайні повідомлення не логуються і не зберігаються. Контент тимчасово надсилається до Google Gemini API лише при явному пінгу/Reply боту, у виділеному ІІ-каналі або за командами <code>/neon play</code> і <code>/neon tldr</code>. Збережені записи (до 15 особистих / 25 серверних) можна переглянути або стерти в панелі <code>/neon memory</code>.",
           q4: "Чи є в DeltaVerse Pay-to-Win?", a4: "Ні. У PvP діє захист <code>±5</code> рівнів і денні капи здобичі, предмети в Кузні (<code>/rpg hub</code>) ніколи не ламаються, а VIP-ваучер можна безкоштовно вибити в <code>/economy spin</code>.",
           q5: "Які мови підтримує бот?", a5: "DeltaVerse нативно перекладено 5 мовами: англійською (EN), російською (RU), українською (UA), французькою (FR) та іспанською (ES). Мову можна змінити через <code>/info language</code>, а ІІ Неон автоматично відповідає мовою вашого повідомлення.",
+          q6: "Як працюють бонус Quick-Start і нагороди за голоси на Top.gg?", a6: "Новачкам у <code>/rpg hub</code> доступний чеклист із 3 кроків (обрати клас, пройти данж, забрати <code>/economy daily</code>) із разовою нагородою <strong>+500g і 2× зілля лікування</strong>. Голос на Top.gg дає <strong>+300g + 1× зілля</strong> кожні 12 год (а у вихідні — <strong>2× золота = 600g</strong>).",
+          q7: "Як вимкнути автомод або видалити дані?", a7: "Автомод <strong>вимкнений за замовчуванням</strong>, а кожен фільтр перемикається окремо в <code>/mod setup</code>. Пам'ять Неон очищається будь-коли через <code>/neon memory</code>, а повне видалення даних акаунта чи сервера доступне через сервер підтримки (див. <a href=\"privacy.html\">Privacy Policy</a>).",
           sup_box_t: "Готові додати DeltaVerse на свій сервер?", sup_box_p: "Запросіть бота у два кліки, протестуйте будь-яку команду на нашому офіційному сервері або підтримайте хостинг і розвиток на Ko-fi з бонусами VIP.",
           vip: "✨ VIP на Ko-fi", vote_topgg: "🗳️ Голосувати на Top.gg (+300g)", ft_sup: "Сервер підтримки"
         },
@@ -1475,6 +1509,8 @@
           q3: "L'IA Neon lit-elle ou stocke-t-elle tous les messages ?", a3: "Non. Les messages normaux ne sont jamais journalisés ni stockés. Le contenu est envoyé temporairement à Google Gemini API uniquement lors d'une mention/réponse, dans un salon IA dédié ou via <code>/neon play</code> et <code>/neon tldr</code>. Les entrées enregistrées (max 15 perso / 25 serveur) se consultent et s'effacent dans <code>/neon memory</code>.",
           q4: "DeltaVerse est-il Pay-to-Win ?", a4: "Non. Le PvP impose une protection de <code>±5</code> niveaux et des plafonds quotidiens, les objets ne cassent jamais à la Forge (<code>/rpg hub</code>) et des bons VIP tombent même gratuitement dans <code>/economy spin</code>.",
           q5: "Quelles langues sont prises en charge ?", a5: "DeltaVerse est traduit nativement en 5 langues : anglais (EN), russe (RU), ukrainien (UA), français (FR) et espagnol (ES). Changez via <code>/info language</code> ; l'IA Neon répond automatiquement dans votre langue.",
+          q6: "Comment fonctionnent le bonus Quick-Start et les votes Top.gg ?", a6: "Les nouveaux joueurs voient une checklist en 3 étapes dans <code>/rpg hub</code> (choisir une classe, finir un donjon, réclamer <code>/economy daily</code>) pour un bonus unique de <strong>+500g + 2× potions</strong>. Voter sur Top.gg rapporte <strong>+300g + 1× potion</strong> toutes les 12h (<strong>2× or = 600g</strong> le week-end).",
+          q7: "Comment désactiver l'Auto-Mod ou supprimer mes données ?", a7: "L'Auto-Mod est <strong>désactivée par défaut</strong> et chaque filtre se règle séparément via <code>/mod setup</code>. La mémoire IA se vide à tout moment dans <code>/neon memory</code>, et la suppression complète des données se demande sur notre serveur de support (voir <a href=\"privacy.html\">Privacy Policy</a>).",
           sup_box_t: "Prêt à ajouter DeltaVerse sur votre serveur ?", sup_box_p: "Invitez le bot en deux clics, testez chaque commande sur notre serveur officiel ou soutenez l'hébergement sur Ko-fi.",
           vip: "✨ VIP sur Ko-fi", vote_topgg: "🗳️ Voter sur Top.gg (+300g)", ft_sup: "Serveur de support"
         },
@@ -1539,6 +1575,8 @@
           q3: "¿La IA Neon lee o guarda todos los mensajes del chat?", a3: "No. Los mensajes normales nunca se registran ni almacenan. El contenido se envía temporalmente a Google Gemini API solo cuando mencionas/respondes al bot, en un canal IA dedicado o al usar <code>/neon play</code> y <code>/neon tldr</code>. Los registros guardados (máx. 15 personales / 25 del servidor) se consultan o borran en <code>/neon memory</code>.",
           q4: "¿DeltaVerse es Pay-to-Win?", a4: "No. El PvP aplica protección de <code>±5</code> niveles y topes diarios, los objetos nunca se rompen en la Forja (<code>/rpg hub</code>) y los vales VIP incluso salen gratis en <code>/economy spin</code>.",
           q5: "¿Qué idiomas soporta?", a5: "DeltaVerse está traducido de forma nativa a 5 idiomas: inglés (EN), ruso (RU), ucraniano (UA), francés (FR) y español (ES). Cámbialo con <code>/info language</code>; la IA Neon responde en el idioma en que le escribas.",
+          q6: "¿Cómo funcionan el bono Quick-Start y las recompensas de Top.gg?", a6: "Los nuevos jugadores tienen una guía de 3 pasos en <code>/rpg hub</code> (elegir clase, completar una mazmorra, reclamar <code>/economy daily</code>) con un bono único de <strong>+500g + 2× pociones</strong>. Votar en Top.gg da <strong>+300g + 1× poción</strong> cada 12h (<strong>2× oro = 600g</strong> los fines de semana).",
+          q7: "¿Cómo desactivar el Auto-Mod o solicitar la eliminación de datos?", a7: "El Auto-Mod está <strong>desactivado por defecto</strong> y cada filtro se configura por separado en <code>/mod setup</code>. La memoria IA se borra en cualquier momento en <code>/neon memory</code>, y la eliminación total de datos puede pedirse en nuestro servidor de soporte (ver <a href=\"privacy.html\">Privacy Policy</a>).",
           sup_box_t: "¿Listo para llevar DeltaVerse a tu servidor?", sup_box_p: "Invita al bot en dos clics, prueba cada comando en nuestro servidor oficial o apoya el alojamiento y desarrollo en Ko-fi.",
           vip: "✨ VIP en Ko-fi", vote_topgg: "🗳️ Votar en Top.gg (+300g)", ft_sup: "Servidor de soporte"
         }
